@@ -1,0 +1,13 @@
+= Back cover
+// This file is the paperback back cover. It is not part of the book body.
+// A blank line starts a new paragraph.
+// :kicker: is the small line above the URL. :site: is the URL.
+:kicker: Companion code and errata
+:site: riscv.robertwinkler.com
+
+A hands-on introduction to RISC-V assembly for programmers who already know a high-level language like C.
+
+"RISC-V Assembly Programming" is targeted primarily at college students taking classes that use RISC-V and
+commonly use the RARS or Venus simulators. It covers all the basics: data declaration, ecalls, branching,
+looping, the calling convention and recursive functions, floating point numbers,
+and general tips and tricks. It should make the programming portion of such classes much easier.

@@ -1,0 +1,26 @@
+extends: default
+# 6 x 9 in paperback interior for Amazon KDP. No bleed.
+# Inside margin is 0.75 in (KDP minimum is 0.375 in up to 150 pages).
+# Outside, top, and bottom stay above the 0.25 in minimum.
+page:
+  size: [6in, 9in]
+  margin: [0.7in, 0.6in, 0.75in, 0.75in]
+  margin_inner: 0.75in
+  margin_outer: 0.6in
+code:
+  font_size: 8
+  padding: [3, 4, 3, 4]
+  line_height: 1.15
+footer:
+  font_size: 9
+image:
+  align: center
+title_page:
+  text_align: center
+  title:
+    font_color: 222222
+    top: 40%
+  authors:
+    font_color: 181818
+  revision:
+    font_color: 444444

@@ -13,6 +13,9 @@ code:
   line_height: 1.2
 footer:
   font_size: 9
+  # The footer box otherwise sits on the page edge. KDP requires the page
+  # number to be at least 0.25 in from the trim.
+  margin: [0, inherit, 0.3in, inherit]
 image:
   align: center
 title_page:

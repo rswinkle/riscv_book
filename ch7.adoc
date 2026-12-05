@@ -76,7 +76,8 @@ repeating.
 Then copy paste the whole thing to the bottom, move the first line to the bottom and
 change the number to positive and change all the `sw` to `lw`.
 
-....
+[source,riscv,linenums]
+----
 func:
 	addi     sp, sp, -20
 	sw       ra, 0(sp)
@@ -94,7 +95,7 @@ func:
 	lw       s2, 12(sp)
 	lw       s3, 16(sp)
 	addi     sp, sp, 20
-....
+----
 
 
 === Constants
@@ -324,10 +325,20 @@ add a text box above the Text Segment for you to enter in the arguments to be
 passed.
 
 .Enable program arguments in RARS GUI
+ifdef::kdp[]
+image::images/enable_rars_args.png[pdfwidth=5in]
+endif::[]
+ifndef::kdp[]
 image::images/enable_rars_args.png[]
+endif::[]
 
 .Example using program arguments in RARS GUI
+ifdef::kdp[]
+image::images/rars_args.png[pdfwidth=5in]
+endif::[]
+ifndef::kdp[]
 image::images/rars_args.png[]
+endif::[]
 
 === No Pseudoinstructions Allowed
 

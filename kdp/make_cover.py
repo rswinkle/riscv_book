@@ -16,8 +16,8 @@ from PIL import Image, ImageDraw, ImageFont
 
 DPI = 300
 BLEED = 0.125
-TRIM_W = 6.0
-TRIM_H = 9.0
+TRIM_W = 7.5
+TRIM_H = 9.25
 # White paper. Cream would be 0.0025.
 SPINE_PER_PAGE = 0.002252
 # KDP: text at least 0.0625 in from each spine edge, and at least 7 pt.

@@ -362,7 +362,7 @@ loopcols:
 	sw     t3, 0(t0)      # array[i][j] = *p = i + j
 
 	addi   t2, t2, 1         # j++
-	addi   t0, t0, 4         # p++ (keep pointer in sync with i and j, aka p = &array[i][j])
+	addi   t0, t0, 4         # p++ (keep p in sync with i and j, aka p = &array[i][j])
 	blt    t2, a1, loopcols  # while (j < cols)
 
 	addi   t1, t1, 1          # i++

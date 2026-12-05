@@ -28,7 +28,8 @@ htmlbook: ${DOCS}
 	asciidoctor book.adoc -o riscv_book.html
 
 epubbook: ${DOCS}
-	asciidoctor-epub3 -a ebook-validate book.adoc -o riscv_book.epub
+	asciidoctor-epub3 book.adoc -o riscv_book.epub
+	python3 kdp/fix_linenums.py riscv_book.epub
 
 clean:
 	rm riscv_book.pdf

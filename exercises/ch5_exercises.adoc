@@ -1,7 +1,9 @@
 
 === Exercises
 
+ifndef::with-solutions[]
 include::../support.adoc[]
+endif::[]
 
 . Implement the following functions in RISC-V and write a program to demonstrate their use.
 You can reuse much of your code from the previous chapter's exercises.

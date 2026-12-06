@@ -32,5 +32,11 @@ stats/*
 *.swp
 tags
 
+kdp/__pycache__/
+
+# Solutions edition. Sources stay outside the repo; this is only the output.
+kdp-private/
+solutions.path
+
 # at least until the book is in a more stable state
 build/*.html

@@ -1,7 +1,9 @@
 
 === Exercises
 
+ifndef::with-solutions[]
 include::../support.adoc[]
+endif::[]
 
 . Create a RISC-V data section that declares variables equivalent to the following.  This will not be a runnable program without a main.
 +

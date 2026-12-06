@@ -1,7 +1,9 @@
 
 === Exercises
 
+ifndef::with-solutions[]
 include::../support.adoc[]
+endif::[]
 
 . Convert the following C code to RISC-V.  If using Venus, you can just hard code
 a "random" number between 0 and 100.

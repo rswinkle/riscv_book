@@ -1,7 +1,9 @@
 
 === Exercises
 
+ifndef::with-solutions[]
 include::../support.adoc[]
+endif::[]
 
 . Modify the hello world program to print something different, perhaps your name.
 

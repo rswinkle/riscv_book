@@ -1,7 +1,9 @@
 
 === Exercises
 
+ifndef::with-solutions[]
 include::../support.adoc[]
+endif::[]
 
 . Convert the exercises from chapter 5 to run with no pseudoinstructions (`java -jar ~/rars_latest.jar np file.s` on the command line).
 

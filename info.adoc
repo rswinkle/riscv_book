@@ -2,8 +2,15 @@
 
 Copyright (C) 2021-2026 http://robertwinkler.com[Robert Winkler]
 
+ifndef::with-solutions[]
 This book is licensed under the https://creativecommons.org/licenses/by-nc-sa/4.0/[Creative Commons BY-NC-SA 4.0]
 which summarized means:
+endif::[]
+ifdef::with-solutions[]
+The chapters of this book are licensed under the https://creativecommons.org/licenses/by-nc-sa/4.0/[Creative Commons BY-NC-SA 4.0].
+The exercise solutions appendix is copyright Robert Winkler, all rights reserved, and is not covered by that license.
+That license summarized means:
+endif::[]
 
 You are free to:
 
@@ -23,7 +30,12 @@ https://www.robertwinkler.com/projects/riscv_book/riscv_book.html[HTML],
 https://www.robertwinkler.com/projects/riscv_book/riscv_book.pdf[PDF], and
 https://www.robertwinkler.com/projects/riscv_book/riscv_book.epub[EPUB] formats.
 
+ifdef::with-solutions[]
+Solutions to the exercises are printed in the appendix at the back of this book.
+endif::[]
+ifndef::with-solutions[]
 include::support.adoc[]
+endif::[]
 
 The repo for the book, where you can get the code referenced and report
 any errors (submit an issue or even a pull request) is

@@ -1,0 +1,5 @@
+== Exercise Solutions
+
+The solutions in this chapter are copyright Robert Winkler, all rights reserved,
+and are not covered by the Creative Commons BY-NC-SA 4.0 license that applies
+to the rest of this book.

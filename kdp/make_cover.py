@@ -155,26 +155,25 @@ def build(args):
     draw_centered(draw, args.author, author_face, front_cx, y_of(BLEED + TRIM_H - 0.85), INK)
 
     # Spine text, top to bottom, tops of letters toward the front cover.
-    usable = spine - 2 * SPINE_TEXT_MARGIN
-    spine_pt = MIN_SPINE_PT
-    if usable * 72 >= spine_pt and args.pages >= 79:
-        spine_face = font(SANS_BOLD, spine_pt)
+    # The em square is shorter than the ink, so a box of font.size clips
+    # descenders and still passes a width check. Measure the ink instead,
+    # and print nothing when 7 pt does not fit inside the safety margins.
+    usable_px = (spine - 2 * SPINE_TEXT_MARGIN) * DPI
+    along_px = (TRIM_H - 0.9) * DPI
+    if usable_px > 0 and args.pages >= 79:
+        spine_face = font(SANS_BOLD, MIN_SPINE_PT)
         label = args.spine
-        # Shrink the tracking by shrinking point size until the em box fits.
-        while spine_face.size > usable * DPI and spine_pt > 6:
-            spine_pt -= 0.25
-            spine_face = font(SANS_BOLD, spine_pt)
-        text_w = draw.textlength(label, font=spine_face)
-        text_img = Image.new("RGB", (int(text_w) + 8, spine_face.size), "white")
-        ImageDraw.Draw(text_img).text((4, 0), label, font=spine_face, fill=INK)
-        rotated = text_img.rotate(90, expand=True, fillcolor="white")
-        if rotated.width <= usable * DPI + 1:
+        left, top, right, bottom = spine_face.getbbox(label)
+        ink_w = right - left
+        ink_h = bottom - top
+        if ink_h <= usable_px and ink_w <= along_px:
+            text_img = Image.new("RGB", (ink_w + 2, ink_h + 2), "white")
+            ImageDraw.Draw(text_img).text(
+                (-left + 1, -top + 1), label, font=spine_face, fill=INK
+            )
+            rotated = text_img.rotate(90, expand=True, fillcolor="white")
             sx = int(x_of((spine_left + spine_right) / 2) - rotated.width / 2)
-            sy = int(y_of(BLEED + 0.45))
-            # Keep it off the bottom trim as well.
-            max_h = y_of(TRIM_H - 0.7)
-            if rotated.height > max_h:
-                rotated = rotated.crop((0, 0, rotated.width, int(max_h)))
+            sy = int(y_of(BLEED + (TRIM_H - rotated.height / DPI) / 2))
             image.paste(rotated, (sx, sy))
 
     # Back

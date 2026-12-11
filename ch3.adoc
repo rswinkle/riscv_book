@@ -322,7 +322,6 @@ dont_do_something:
 	// to do and directly, you need state, knowledge of past
 	// successes.  But what about that second translation of and?
 	// It looks a lot like or?
-
 ----
 
 You're exactly right.  That final translation of *and* is exactly like *or*.

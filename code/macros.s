@@ -1,7 +1,6 @@
-
 .data
 
-.macro sys_exit
+.macro sys_exit()
 li   a7, 10
 ecall
 .end_macro
@@ -28,15 +27,10 @@ str: .asciz %str
 .end_macro
 
 
-
 str1:   .asciz "Hello 1\n"
 
-
-
 .text
-
 main:
-
 	print_str_label(str1)
 
 	print_str("Hello World!\n")
@@ -44,9 +38,6 @@ main:
 	li   t0, 42
 	print_int_reg(t0)
 
+	print_str("\n")
 
-
-
-	#sys_exit
-	li   a7, 10
-	ecall
+	sys_exit()

@@ -2,7 +2,7 @@
 
 = RISC-V Assembly Programming
 Robert Winkler <books@robertwinkler.com>
-v1.0.11, 2026-12-6
+v1.0.13, 2026-12-11
 ifndef::kdp[]
 :front-cover-image: images/riscv_book.png
 :title-page-background-image: image:images/riscv_book.png[fit=none,pdfwidth=50%,position=top]

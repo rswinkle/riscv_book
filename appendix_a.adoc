@@ -111,7 +111,7 @@ the other way around as described.{cs61c_venus_docs}
 === Constants
 
 Another minor difference from RARS is how you declare constants.  In Venus you use
-the same syntax as C, so the constants example from chapter 7:
+the same syntax as creating C macro constants, so the constants example from chapter 7:
 
 [source,riscv,linenums]
 ----
@@ -124,6 +124,10 @@ becomes
 ----
 include::code/constants_venus.s[]
 ----
+
+=== Macros
+
+Unfortunately, Venus does not seem to support macros.
 
 === Conclusion
 

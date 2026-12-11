@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build a KDP paperback wrap cover and a Kindle cover.
 
-Paperback: one RGB JPEG inside a PDF whose page size is the KDP full-wrap
-size (back + spine + front, plus 0.125 in bleed). White paper, black ink.
+Paperback: one CMYK image inside a PDF whose page size is the KDP full-wrap
+size (back + spine + front, plus 0.125 in bleed). Black is 100% K only.
 Spine width is page count times 0.002252 in. No barcode is drawn; the lower
 right of the back cover is left empty so KDP can stamp one.
 
@@ -10,9 +10,9 @@ Kindle: 1600 x 2560 JPEG, the front cover only.
 """
 
 import argparse
-from io import BytesIO
+import zlib
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 DPI = 300
 BLEED = 0.125
@@ -27,9 +27,9 @@ MIN_SPINE_PT = 7
 SANS = "/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf"
 SANS_BOLD = "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"
 
-INK = (20, 20, 20)
+INK = (0, 0, 0)
 MUTED = (70, 70, 70)
-RULE = (20, 20, 20)
+RULE = (0, 0, 0)
 
 
 def font(path, pt, dpi=DPI):
@@ -62,11 +62,19 @@ def wrap(draw, text, face, max_px):
     return lines
 
 
-def jpeg_pdf(image, width_in, height_in, path):
-    buf = BytesIO()
-    image.save(buf, format="JPEG", quality=92, optimize=True, subsampling=0)
-    jpeg = buf.getvalue()
-    px_w, px_h = image.size
+def k_only_cmyk(image):
+    """RGB artwork as CMYK with C=M=Y=0. Black and gray live in K only."""
+    rgb = image.convert("RGB")
+    red, green, blue = rgb.split()
+    darkest = ImageChops.darker(ImageChops.darker(red, green), blue)
+    black = ImageChops.invert(darkest)
+    zero = Image.new("L", rgb.size, 0)
+    merged = Image.merge("CMYK", (zero, zero, zero, black))
+    return zlib.compress(merged.tobytes()), rgb.size
+
+
+def cmyk_pdf(image, width_in, height_in, path):
+    stream, (px_w, px_h) = k_only_cmyk(image)
     wpt = width_in * 72
     hpt = height_in * 72
     content = f"q {wpt:.5f} 0 0 {hpt:.5f} 0 0 cm /Im Do Q\n".encode()
@@ -84,10 +92,10 @@ def jpeg_pdf(image, width_in, height_in, path):
     objects.append(
         (
             f"<< /Type /XObject /Subtype /Image /Width {px_w} /Height {px_h} "
-            f"/ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode "
-            f"/Length {len(jpeg)} >>\nstream\n"
+            f"/ColorSpace /DeviceCMYK /BitsPerComponent 8 /Filter /FlateDecode "
+            f"/Length {len(stream)} >>\nstream\n"
         ).encode()
-        + jpeg
+        + stream
         + b"\nendstream"
     )
 
@@ -154,27 +162,42 @@ def build(args):
     draw_centered(draw, args.line2, sub_face, front_cx, y, INK)
     draw_centered(draw, args.author, author_face, front_cx, y_of(BLEED + TRIM_H - 0.85), INK)
 
-    # Spine text, top to bottom, tops of letters toward the front cover.
+    # Spine text reads top to bottom on a shelf (upright when the book
+    # lies front-cover up). That is a clockwise quarter turn.
     # The em square is shorter than the ink, so a box of font.size clips
     # descenders and still passes a width check. Measure the ink instead,
     # and print nothing when 7 pt does not fit inside the safety margins.
     usable_px = (spine - 2 * SPINE_TEXT_MARGIN) * DPI
-    along_px = (TRIM_H - 0.9) * DPI
-    if usable_px > 0 and args.pages >= 79:
-        spine_face = font(SANS_BOLD, MIN_SPINE_PT)
-        label = args.spine
-        left, top, right, bottom = spine_face.getbbox(label)
+
+    def spine_line(text):
+        face = font(SANS_BOLD, MIN_SPINE_PT)
+        left, top, right, bottom = face.getbbox(text)
         ink_w = right - left
         ink_h = bottom - top
-        if ink_h <= usable_px and ink_w <= along_px:
-            text_img = Image.new("RGB", (ink_w + 2, ink_h + 2), "white")
-            ImageDraw.Draw(text_img).text(
-                (-left + 1, -top + 1), label, font=spine_face, fill=INK
-            )
-            rotated = text_img.rotate(90, expand=True, fillcolor="white")
-            sx = int(x_of((spine_left + spine_right) / 2) - rotated.width / 2)
-            sy = int(y_of(BLEED + (TRIM_H - rotated.height / DPI) / 2))
-            image.paste(rotated, (sx, sy))
+        text_img = Image.new("RGB", (ink_w + 2, ink_h + 2), "white")
+        ImageDraw.Draw(text_img).text((-left + 1, -top + 1), text, font=face, fill=INK)
+        return text_img.rotate(-90, expand=True, fillcolor="white"), ink_h
+
+    if usable_px > 0 and args.pages >= 79 and args.spine:
+        title_img, title_h = spine_line(args.spine)
+        name = (args.author or "").strip()
+        name_img, name_h = spine_line(name) if name else (None, 0)
+        # Centers sit one third of the way in from each end of the spine.
+        title_center = TRIM_H / 3
+        name_center = TRIM_H * 2 / 3 + 0.75
+        if name_img is not None:
+            title_bottom = title_center + title_img.height / DPI / 2
+            name_top = name_center - name_img.height / DPI / 2
+            if title_bottom + 0.15 > name_top:
+                name_img = None
+        thick = title_h if name_img is None else max(title_h, name_h)
+        if thick <= usable_px and title_img.height / DPI < TRIM_H:
+            cx = int(x_of((spine_left + spine_right) / 2))
+            title_y = int(y_of(BLEED + title_center) - title_img.height / 2)
+            image.paste(title_img, (cx - title_img.width // 2, title_y))
+            if name_img is not None:
+                name_y = int(y_of(BLEED + name_center) - name_img.height / 2)
+                image.paste(name_img, (cx - name_img.width // 2, name_y))
 
     # Back
     body = font(SANS, 11)
@@ -224,7 +247,7 @@ def build(args):
     draw_centered(kd, args.author, k_author, 800, 2280, INK)
     kindle.save(args.kindle, format="JPEG", quality=92, optimize=True, subsampling=0)
 
-    jpeg_pdf(image, full_w, full_h, args.cover)
+    cmyk_pdf(image, full_w, full_h, args.cover)
     preview = image.resize((image.width // 6, image.height // 6), Image.Resampling.LANCZOS)
     preview.save(args.preview)
     print(f"pages {args.pages}")

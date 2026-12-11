@@ -1,4 +1,24 @@
 extends: default
+# Black-ink printing. Body type is pure black so it prints as 100% K,
+# not the default theme's #333333 gray.
+base:
+  font_color: "000000"
+heading:
+  font_color: "000000"
+link:
+  font_color: "000000"
+codespan:
+  font_color: "000000"
+# These refer to colors in the default theme. That theme is resolved before
+# this file is applied, so overriding base/codespan does not update them.
+conum:
+  font_color: "000000"
+role:
+  subtitle:
+    font_color: "000000"
+quote:
+  cite:
+    font_color: "000000"
 # 7.5 x 9.25 in paperback interior for Amazon KDP. No bleed.
 # This is a large trim. Inside margin is 0.75 in (KDP minimum is 0.375 in
 # up to 150 pages). Outside, top, and bottom stay above the 0.25 in minimum.
@@ -8,6 +28,9 @@ page:
   margin_inner: 0.75in
   margin_outer: 0.6in
 code:
+  font_color: "000000"
+  # Line numbers default to #999999, which prints as gray.
+  linenum_font_color: "000000"
   font_size: 9.5
   padding: [3, 4, 3, 4]
   line_height: 1.2
@@ -21,9 +44,9 @@ image:
 title_page:
   text_align: center
   title:
-    font_color: 222222
+    font_color: "000000"
     top: 40%
   authors:
-    font_color: 181818
+    font_color: "000000"
   revision:
-    font_color: 444444
+    font_color: "000000"

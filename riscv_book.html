@@ -513,8 +513,8 @@ pre.pygments .tok-il { color: #666666 } /* Literal.Number.Integer.Long */
 <div class="details">
 <span id="author" class="author">Robert Winkler</span><br>
 <span id="email" class="email"><a href="mailto:books@robertwinkler.com">books@robertwinkler.com</a></span><br>
-<span id="revnumber">version 1.0.11,</span>
-<span id="revdate">2026-12-6</span>
+<span id="revnumber">version 1.0.13,</span>
+<span id="revdate">2026-12-11</span>
 </div>
 <div id="toc" class="toc">
 <div id="toctitle">Table of Contents</div>
@@ -595,6 +595,7 @@ pre.pygments .tok-il { color: #666666 } /* Literal.Number.Integer.Long */
 <li><a href="#_data_section">Data section</a></li>
 <li><a href="#_environment_calls">Environment Calls</a></li>
 <li><a href="#_constants_2">Constants</a></li>
+<li><a href="#_macros_2">Macros</a></li>
 <li><a href="#_conclusion_6">Conclusion</a></li>
 </ul>
 </li>
@@ -3601,13 +3602,20 @@ the same results with the following:</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre>	jal    func
+<pre class="pygments highlight"><code data-lang="riscv"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span>
+<span class="normal">4</span>
+<span class="normal">5</span>
+<span class="normal">6</span>
+<span class="normal">7</span></pre></div></td><td class="code"><div><pre><span></span>	jal    func
 
 	# is equivalent to
 
 	la     ra, next_instr
 	j      func
-next_instr:</pre>
+next_instr:
+</pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -3824,22 +3832,22 @@ hello_space:  .asciz &quot;Hello &quot;
 exclaim_nl:   .asciz &quot;!\n&quot;
 
 .text
-# int hello_name_number(char* name, int number)
+#int hello_name_number(char* name, int number)
 hello_name_number:
-	mv       t0, a0   # save name in t0 since we need a0 for the ecall
+	mv      t0, a0   # save name in t0 since we need a0 for the ecall
 
-	li       a7, 4        # print string
-	la       a0, hello_space
+	li      a7, 4    # print string
+	la      a0, hello_space
 	ecall
 
-	mv       a0, t0    # print name (a7 is still 4)
+	mv      a0, t0   # print name (a7 is still 4)
 	ecall
 
-	la       a0, exclaim_nl  # print &quot;!\n&quot;
+	la      a0, exclaim_nl
 	ecall
 
 
-	addi     a0, a1, 10  # return number + 10
+	addi    a0, a1, 10  # return number+10
 	ret
 </pre></div></td></tr></table></div></code></pre>
 </div>
@@ -4032,41 +4040,41 @@ across a function call.</p>
 <span class="normal">37</span>
 <span class="normal">38</span></pre></div></td><td class="code"><div><pre><span></span>#void print_letters(char letter, int count)
 print_letters:
-	ble      a1, x0, exit_pl   # if (count &lt;= 0) goto exit_pl
-	li       a7, 11            # print character
+	ble     a1, x0, exit_pl   # if (count &lt;= 0) goto exit_pl
+	li      a7, 11            # print character
 pl_loop:
 	ecall
-	addi     a1, a1, -1        # count--
-	bgt      a1, x0, pl_loop   # while (count &gt; 0)
+	addi    a1, a1, -1       # count--
+	bgt     a1, x0, pl_loop   # while (count &gt; 0)
 
-	li       a0, 10            # &#39;\n&#39;
+	li      a0, 10            # &#39;\n&#39;
 	ecall
-
+	
 exit_pl:
 	ret
 
 
 #int save_vals()
 save_vals:
-	addi     sp, sp, -12
-	sw       ra, 0(sp)
-	sw       s0, 4(sp)
-	sw       s1, 8(sp)
+	addi    sp, sp, -12
+	sw      ra, 0(sp)
+	sw      s0, 4(sp)
+	sw      s1, 8(sp)
 
-	li       s0, 0  # i = 0
-	li       s1, 10
+	li      s0, 0  # i = 0
+	li      s1, 10
 sv_loop:
-	addi     a0, s0, 65   # i + &#39;A&#39;
-	addi     a1, s0, 1    # i + 1
-	jal      print_letters
+	addi    a0, s0, 65   # i + &#39;A&#39;
+	addi    a1, s0, 1    # i + 1
+	jal     print_letters
 
-	addi     s0, s0, 1        # i++
-	blt      s0, s1, sv_loop  # while (i &lt; 10)
+	addi    s0, s0, 1        # i++
+	blt     s0, s1, sv_loop  # while (i &lt; 10)
 
-	lw       ra, 0(sp)
-	lw       s0, 4(sp)
-	lw       s1, 8(sp)
-	addi     sp, sp, 12
+	lw      ra, 0(sp)
+	lw      s0, 4(sp)
+	lw      s1, 8(sp)
+	addi    sp, sp, 12
 	ret
 </pre></div></td></tr></table></div></code></pre>
 </div>
@@ -4874,6 +4882,7 @@ search+replace was done on them right before assembling the program.</p>
 <p>Let&#8217;s look at our Hello World program using constants:</p>
 </div>
 <div class="listingblock">
+<div class="title">RARS Constants</div>
 <div class="content">
 <pre class="pygments highlight"><code data-lang="riscv"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal"> 1</span>
 <span class="normal"> 2</span>
@@ -4944,7 +4953,17 @@ readability in some cases (though I feel it can also make it worse or be a wash)
 </div>
 </div>
 <div class="paragraph">
-<p>Some common examples are using them to print strings:</p>
+<p>Note that the parenthesis are optional on both the definitions and the calls, as are
+the commas between parameters. However it is much more readable to always use them
+both to match traditional function definition and call syntax, and to differentiate
+between a macro call with no parameters, and a simple constant like we just covered
+in the previous section.</p>
+</div>
+<div class="paragraph">
+<p>Here is a full example program which uses them to print strings in two different
+ways, print an integer, and exit. There is an extra newline printed before exiting
+since some versions of RARS, including the default rars1_6.jar, do not add a newline
+after the program output.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -4973,7 +4992,37 @@ readability in some cases (though I feel it can also make it worse or be a wash)
 <span class="normal">23</span>
 <span class="normal">24</span>
 <span class="normal">25</span>
-<span class="normal">26</span></pre></div></td><td class="code"><div><pre><span></span>.macro print_str_label(%x)
+<span class="normal">26</span>
+<span class="normal">27</span>
+<span class="normal">28</span>
+<span class="normal">29</span>
+<span class="normal">30</span>
+<span class="normal">31</span>
+<span class="normal">32</span>
+<span class="normal">33</span>
+<span class="normal">34</span>
+<span class="normal">35</span>
+<span class="normal">36</span>
+<span class="normal">37</span>
+<span class="normal">38</span>
+<span class="normal">39</span>
+<span class="normal">40</span>
+<span class="normal">41</span>
+<span class="normal">42</span>
+<span class="normal">43</span></pre></div></td><td class="code"><div><pre><span></span>.data
+
+.macro sys_exit()
+li   a7, 10
+ecall
+.end_macro
+
+.macro print_int_reg(%x)
+	li    a7, 1
+	mv    a0, %x
+	ecall
+.end_macro
+
+.macro print_str_label(%x)
 	li     a7, 4
 	la     a0, %x
 	ecall
@@ -4988,23 +5037,23 @@ str: .asciz %str
 	ecall
 .end_macro
 
-.data
 
 str1:   .asciz &quot;Hello 1\n&quot;
 
 .text
-# in use:
+main:
 	print_str_label(str1)
 
-	print_str(&quot;Hello World\n&quot;)
+	print_str(&quot;Hello World!\n&quot;)
 
-	...
+	li   t0, 42
+	print_int_reg(t0)
+
+	print_str(&quot;\n&quot;)
+
+	sys_exit()
 </pre></div></td></tr></table></div></code></pre>
 </div>
-</div>
-<div class="paragraph">
-<p>You can see an example program in
-<a href="https://raw.githubusercontent.com/rswinkle/riscv_book/master/code/macros.s">macros.s</a>.</p>
 </div>
 </div>
 <div class="sect2">
@@ -5807,7 +5856,7 @@ arg_loop_test:
 </div>
 </div>
 <div class="paragraph">
-<p>So we need to change the <code>mv</code>, the <code>li</code>'s, the <code>j</code>, and the <code>la</code>.</p>
+<p>So we need to change the <code>mv</code>'s, <code>li</code>'s, <code>la</code>'s, and the <code>j</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -6321,7 +6370,7 @@ the other way around as described.<sup class="footnote">[<a id="_footnoteref_17"
 <h3 id="_constants_2">Constants</h3>
 <div class="paragraph">
 <p>Another minor difference from RARS is how you declare constants.  In Venus you use
-the same syntax as C, so the constants example from chapter 7:</p>
+the same syntax as creating C macro constants, so the constants example from chapter 7:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -6389,6 +6438,12 @@ main:
 	ecall
 </pre></div></td></tr></table></div></code></pre>
 </div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_macros_2">Macros</h3>
+<div class="paragraph">
+<p>Unfortunately, Venus does not seem to support macros.</p>
 </div>
 </div>
 <div class="sect2">
@@ -6677,8 +6732,8 @@ the examples to run in Venus.  Hopefully Berkeley will decide to switch to RARS 
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.0.11<br>
-Last updated 2026-12-06 16:46:36 -0700
+Version 1.0.13<br>
+Last updated 2026-12-11 01:10:26 -0700
 </div>
 </div>
 </body>

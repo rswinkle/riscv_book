@@ -108,6 +108,7 @@ search+replace was done on them right before assembling the program.
 
 Let's look at our Hello World program using constants:
 
+.RARS Constants
 [source,riscv,linenums]
 ----
 include::code/constants_rars.s[]
@@ -136,40 +137,21 @@ The syntax looks like this:
 .end_macro
 ----
 
-Some common examples are using them to print strings:
+Note that the parenthesis are optional on both the definitions and the calls, as are
+the commas between parameters. However it is much more readable to always use them
+both to match traditional function definition and call syntax, and to differentiate
+between a macro call with no parameters, and a simple constant like we just covered
+in the previous section.
+
+Here is a full example program which uses them to print strings in two different
+ways, print an integer, and exit. There is an extra newline printed before exiting
+since some versions of RARS, including the default rars1_6.jar, do not add a newline
+after the program output.
 
 [source,riscv,linenums]
 ----
-.macro print_str_label(%x)
-	li     a7, 4
-	la     a0, %x
-	ecall
-.end_macro
-
-.macro print_str(%str)
-.data
-str: .asciz %str
-.text
-	li     a7, 4
-	la     a0, str
-	ecall
-.end_macro
-
-.data
-
-str1:   .asciz "Hello 1\n"
-
-.text
-# in use:
-	print_str_label(str1)
-
-	print_str("Hello World\n")
-
-	...
+include::code/macros.s[]
 ----
-
-You can see an example program in
-https://raw.githubusercontent.com/rswinkle/riscv_book/master/code/macros.s[macros.s].
 
 === Switch-Case Statements
 
@@ -397,7 +379,7 @@ here for convenience) to bare mode:
 include::code/args.s[]
 ----
 
-So we need to change the `mv`, the ``li``'s, the `j`, and the `la`.
+So we need to change the ``mv``'s, ``li``'s, ``la``'s, and the `j`.
 
 [source,riscv,linenums]
 ----

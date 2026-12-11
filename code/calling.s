@@ -33,17 +33,17 @@ next_instr:
 	li      s1, 10
 fib_loop:
 	mv      a0, s0
-	jal     fib         # fib(i)
+	jal     fib       # fib(i)
 
 	# return val already in a0
-	li      a7, 1      # print int
+	li      a7, 1     # print int
 	ecall
 
 	li      a7, 11    # print char
 	li      a0, 32    # ' '
 	ecall
 	
-	addi    s0, s0, 1   # i++
+	addi    s0, s0, 1         # i++
 	blt     s0, s1, fib_loop  # while (i < 10)
 
 	li      a7, 11    # print char
@@ -53,26 +53,24 @@ fib_loop:
 	li      s0, 0     # i = 0
 fib2_loop:
 	mv      a0, s0
-	jal     fib2         # fib2(i)
+	jal     fib2      # fib2(i)
 
-	li      a7, 1      # print int, print(fib2(i))
+	li      a7, 1     # print int, print(fib2(i))
 	ecall
 
 	li      a7, 11    # print char
 	li      a0, 32    # ' '
 	ecall
 	
-	addi    s0, s0, 1   # i++
+	addi    s0, s0, 1            # i++
 	blt     s0, s1, fib2_loop    # while (i < 10)
 
 	li      a7, 11    # print char
 	li      a0, 10    # '\n'
 	ecall
 
-	li      a7, 10     # exit ecall
+	li      a7, 10    # exit ecall
 	ecall
-
-
 
 
 # void hello_world()
@@ -83,6 +81,8 @@ hello_world:
 
 	ret
 
+
+# tag::hello_name_number[]
 .data
 hello_space:  .asciz "Hello "
 exclaim_nl:   .asciz "!\n"
@@ -92,11 +92,11 @@ exclaim_nl:   .asciz "!\n"
 hello_name_number:
 	mv      t0, a0   # save name in t0 since we need a0 for the ecall
 
-	li      a7, 4        # print string
+	li      a7, 4    # print string
 	la      a0, hello_space
 	ecall
 
-	mv      a0, t0    # print name (a7 is still 4)
+	mv      a0, t0   # print name (a7 is still 4)
 	ecall
 
 	la      a0, exclaim_nl
@@ -105,9 +105,10 @@ hello_name_number:
 
 	addi    a0, a1, 10  # return number+10
 	ret
+# end::hello_name_number[]
 
 
-
+# tag::print_letters_save_vals[]
 #void print_letters(char letter, int count)
 print_letters:
 	ble     a1, x0, exit_pl   # if (count <= 0) goto exit_pl
@@ -146,10 +147,10 @@ sv_loop:
 	lw      s1, 8(sp)
 	addi    sp, sp, 12
 	ret
+# end::print_letters_save_vals[]
 
 
-
-
+# tag::fib[]
 #int fib(int n)
 fib:
 	addi    sp, sp, -8
@@ -177,6 +178,7 @@ exit_fib:
 	lw      s0, 4(sp)
 	addi    sp, sp, 8
 	ret
+# end::fib[]
 
 # identical to fib() except a tiny bit more efficient by saving 6 instructions
 # any time n is <= 1
@@ -192,14 +194,14 @@ fib2:
 	mv      s0, a0        # save n
 
 	addi    a0, a0, -2
-	jal     fib2             # fib2(n-2)
+	jal     fib2          # fib2(n-2)
 
 	addi    t0, s0, -1    # calc n-1 first so we can use s0 to save a0
 	mv      s0, a0        # save return of fib(n-2) in s0
 	mv      a0, t0        # copy n-1 to a0
-	jal     fib2            # fib2(n-1)
+	jal     fib2          # fib2(n-1)
 
-	add     a0, a0, s0   #  a0 = fib2(n-1) + fib2(n-2)
+	add     a0, a0, s0    #  a0 = fib2(n-1) + fib2(n-2)
 
 	lw      ra, 0(sp)
 	lw      s0, 4(sp)

@@ -1,19 +1,15 @@
-
 .data
 
 testing:  .asciiz "\ntesting ecall "
-num:  .asciiz "+14"
+num:  .asciiz "14"
 
 strbuf: .space 20
 
 # both versions of venus support 5, atoi, fails and returns 0 if
 # there is any white space before or after the number
 
-
 .text
-
 main:
-
 	li      a0, 5
 	la      a1, num
 	ecall

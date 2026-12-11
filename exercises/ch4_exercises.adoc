@@ -40,7 +40,7 @@ int main()
 . Write a RISC-V program to find and print the average of the following array.
 Use integer division.
 +
-[source,mips,linenums]
+[source,riscv,linenums]
 ----
 .data
 array:        .word 93,8,78,-6,51,49,3,2,128,0

@@ -7,8 +7,8 @@ This book is licensed under the https://creativecommons.org/licenses/by-nc-sa/4.
 which summarized means:
 endif::[]
 ifdef::with-solutions[]
-The chapters of this book are licensed under the https://creativecommons.org/licenses/by-nc-sa/4.0/[Creative Commons BY-NC-SA 4.0].
-The exercise solutions appendix is copyright Robert Winkler, all rights reserved, and is not covered by that license.
+This book is licensed under the https://creativecommons.org/licenses/by-nc-sa/4.0/[Creative Commons BY-NC-SA 4.0], except the exercise solutions.
+Those solutions are copyright Robert Winkler, all rights reserved, and are not covered by that license.
 That license summarized means:
 endif::[]
 
@@ -31,7 +31,7 @@ https://www.robertwinkler.com/projects/riscv_book/riscv_book.pdf[PDF], and
 https://www.robertwinkler.com/projects/riscv_book/riscv_book.epub[EPUB] formats.
 
 ifdef::with-solutions[]
-Solutions to the exercises are printed in the appendix at the back of this book.
+Solutions to the exercises are printed in Appendix B: Exercise Solutions at the back of this book.
 endif::[]
 ifndef::with-solutions[]
 include::support.adoc[]

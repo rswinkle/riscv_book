@@ -28,7 +28,7 @@ kdp: ${DOCS} kdp-theme.yml backcover.adoc
 # edition. Write the absolute path of the solutions directory, one line, in
 # solutions.path (gitignored). That directory is outside this repo and holds
 # solutions.adoc. Do not give that file a chapter title; this book adds
-# "Exercise Solutions". Use a level-2 heading (===) for each chapter.
+# "Appendix B: Exercise Solutions". Use a level-2 heading (===) for each chapter.
 # Output goes to kdp-private/, which is gitignored.
 kdp-solutions: ${DOCS} kdp-theme.yml backcover_with_solutions.adoc solutions_notice.adoc
 	@test -f solutions.path || { echo "Create solutions.path with the absolute path of the directory that contains solutions.adoc"; exit 1; }

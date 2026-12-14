@@ -169,7 +169,7 @@ less_eq_0:
 
 	# or
 
-	ble     t0, x0, less_eq0    # if (a <= 0) goto less_eq_0
+	ble     t0, x0, less_eq_0   # if (a <= 0) goto less_eq_0
 	li      t1, 100             # b = 100
 	j       greater_0
 less_eq_0:

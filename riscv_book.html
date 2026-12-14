@@ -1769,7 +1769,7 @@ from <a href="https://store.robertwinkler.com/">my store</a>,
 <span class="tok-w">	</span><span class="tok-n">printf</span><span class="tok-p">(</span><span class="tok-s">&quot;The golden ratio is roughly %f</span><span class="tok-se">\n</span><span class="tok-s">&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-n">golden</span><span class="tok-p">);</span>
 
 
-<span class="tok-w">	</span><span class="tok-n">printf</span><span class="tok-p">(</span><span class="tok-s">&quot;Enter an integer for the program to return: &quot;</span>
+<span class="tok-w">	</span><span class="tok-n">printf</span><span class="tok-p">(</span><span class="tok-s">&quot;Enter an integer for the program to return: &quot;</span><span class="tok-p">);</span>
 <span class="tok-w">	</span><span class="tok-n">scanf</span><span class="tok-p">(</span><span class="tok-s">&quot;%d&quot;</span><span class="tok-p">,</span><span class="tok-w"> </span><span class="tok-o">&amp;</span><span class="tok-n">ret</span><span class="tok-p">);</span>
 <span class="tok-w">	</span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-n">ret</span><span class="tok-p">;</span>
 <span class="tok-p">}</span>
@@ -2063,7 +2063,7 @@ less_eq_0:
 
 	# or
 
-	ble     t0, x0, less_eq0    # if (a &lt;= 0) goto less_eq_0
+	ble     t0, x0, less_eq_0   # if (a &lt;= 0) goto less_eq_0
 	li      t1, 100             # b = 100
 	j       greater_0
 less_eq_0:
@@ -2968,7 +2968,7 @@ one in RISC-V.</p>
 	li     t1, 1   # i = 1  we can start at 1 because obviously adding 0 is pointless
 	li     t2, 100
 loop:
-	addi   t0, t0, t1     # sum += i
+	add    t0, t0, t1     # sum += i
 	addi   t1, t1, 1      # i++
 	blt    t1, t2, loop   # while (i &lt; 100)
 </pre></div></td></tr></table></div></code></pre>
@@ -3385,7 +3385,7 @@ loopcols:
 	# need to calculate the byte offset of element array[i][j]
 	mul    t4, t1, a1      # t4 = i * cols
 	add    t4, t4, t2      # t4 = i * cols + j
-	slli   t4  t4, 2       # t4 = (i * cols + j) * sizeof(int)
+	slli   t4, t4, 2       # t4 = (i * cols + j) * sizeof(int)
 
 	add    t4, t4, t0      # t4 = &amp;array[i][j] (calculated as array + (i*cols + j)*4)
 
@@ -3460,7 +3460,7 @@ a "random" number between 0 and 100.</p>
 
 <span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-nf">main</span><span class="tok-p">()</span>
 <span class="tok-p">{</span>
-<span class="tok-w">	</span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-n">num</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">rand</span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-o">%</span><span class="tok-w"> </span><span class="tok-mi">101</span>
+<span class="tok-w">	</span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-n">num</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">rand</span><span class="tok-p">()</span><span class="tok-w"> </span><span class="tok-o">%</span><span class="tok-w"> </span><span class="tok-mi">101</span><span class="tok-p">;</span>
 <span class="tok-w">	</span><span class="tok-kt">int</span><span class="tok-w"> </span><span class="tok-n">guess</span><span class="tok-p">;</span>
 <span class="tok-w">	</span><span class="tok-n">puts</span><span class="tok-p">(</span><span class="tok-s">&quot;I&#39;m thinking of a number 0-100.  Try to guess it!&quot;</span><span class="tok-p">);</span>
 <span class="tok-w">	</span><span class="tok-k">while</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-mi">1</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-p">{</span>

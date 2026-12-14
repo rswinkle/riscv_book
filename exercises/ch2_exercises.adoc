@@ -25,7 +25,7 @@ int main()
 	printf("The golden ratio is roughly %f\n", golden);
 
 
-	printf("Enter an integer for the program to return: "
+	printf("Enter an integer for the program to return: ");
 	scanf("%d", &ret);
 	return ret;
 }

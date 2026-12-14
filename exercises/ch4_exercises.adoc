@@ -15,7 +15,7 @@ a "random" number between 0 and 100.
 
 int main()
 {
-	int num = rand() % 101
+	int num = rand() % 101;
 	int guess;
 	puts("I'm thinking of a number 0-100.  Try to guess it!");
 	while (1) {

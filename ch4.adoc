@@ -112,7 +112,7 @@ That's about as basic as it gets, adding up the numbers 0 to 99.
 	li     t1, 1   # i = 1  we can start at 1 because obviously adding 0 is pointless
 	li     t2, 100
 loop:
-	addi   t0, t0, t1     # sum += i
+	add    t0, t0, t1     # sum += i
 	addi   t1, t1, 1      # i++
 	blt    t1, t2, loop   # while (i < 100)
 ----
@@ -386,7 +386,7 @@ loopcols:
 	# need to calculate the byte offset of element array[i][j]
 	mul    t4, t1, a1      # t4 = i * cols
 	add    t4, t4, t2      # t4 = i * cols + j
-	slli   t4  t4, 2       # t4 = (i * cols + j) * sizeof(int)
+	slli   t4, t4, 2       # t4 = (i * cols + j) * sizeof(int)
 
 	add    t4, t4, t0      # t4 = &array[i][j] (calculated as array + (i*cols + j)*4)
 

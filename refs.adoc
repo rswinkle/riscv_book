@@ -1,7 +1,8 @@
 
 == References and Useful Links
 
-* https://inst.eecs.berkeley.edu/~cs61c/fa17/img/riscvcard.pdf[Greensheet]
-* https://github.com/jameslzhu/riscv-card/releases/download/latest/riscv-card.pdf[Alternative info sheet]
+* https://github.com/rswinkle/riscv_book/blob/main/references/riscv_greensheet.pdf[Greensheet]
+* https://github.com/rswinkle/riscv_book/blob/main/references/reference-card.pdf[Alternative info sheet]
+* https://github.com/rswinkle/riscv_book/blob/main/references/riscv-card.pdf[Another alternative info sheet]
 * https://github.com/TheThirdOne/rars/wiki/Environment-Calls[RARS ecall list]
-* https://raw.githubusercontent.com/rswinkle/riscv_book/master/references/Understanding_RISC_V_Calling_Convention.pdf[RISC-V calling convention]
+* https://github.com/rswinkle/riscv_book/blob/main/references/Understanding_RISC_V_Calling_Convention.pdf[RISC-V calling convention]

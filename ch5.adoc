@@ -264,7 +264,7 @@ because I can copy-paste the line with a single character change for the
 epilogue).  Then we store the current `ra` in that space at the new top of the
 stack.  Then before we exit we have to load it back and pop the stack.
 
-If we didn't save and restore `ra` we would jump to the `li` on line 7 when we
+If we didn't save and restore `ra` we would jump to the `li` on line 8 when we
 do our `ret` and then we'd be in an infinite loop.
 
 Next we have the second case, where we need to preserve regular local values

@@ -345,7 +345,7 @@ a pseudoinstruction in the first place is that an address is 32 bits.  That's al
 the size of a whole instruction.  Clearly there's no way to represent a whole
 address and anything else at the same time.  The lower right corner of the
 greensheet has the actual formats of the 6 different types of instructions and
-even the U and UJ formats still needs 12 bits for the opcode and destination.
+even the U and UJ formats still need 12 bits for the opcode and destination.
 This is why `lui` (and `auipc`) exists,
 in order to facilitate getting a full address into a register by doing it in two
 halves, 20 + 12.  The lower 12 can be placed with `addi` or `ori` after the `lui`.

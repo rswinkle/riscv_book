@@ -43,7 +43,7 @@ but here are the most important/useful ones:
 
 | Load | flw,fld | flw rd, n(rs1)  | F[rd] = M[R[rs1]+n]
 
-| Store | fsw,fsd | fsw rd, n(rs1)  | M[R[rs1]+n] = F[rs2]
+| Store | fsw,fsd | fsw rs2, n(rs1)  | M[R[rs1]+n] = F[rs2]
 
 | Move from Integer | fmv.[sd].x | fmv.s.x rd, rs1 | F[rd] = R[rs1]
 

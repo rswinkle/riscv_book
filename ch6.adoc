@@ -187,11 +187,11 @@ fahrenheit2celsius: .float 0.5555555
 # float convert_F2C(float degrees_f)
 convert_F2C:
 	la       t0, fahrenheit2celsius
-	flw      ft0, 0(t0)    # get conversion factor
+	flw      ft0, 0(t0)     # get conversion factor
 
 	# C = (F - 32) * 5/9
 	li       t0, 32
-	fcvt.s.w ft1, t0       # convert to 32.0
+	fcvt.s.w ft1, t0        # convert to 32.0
 
 	fsub.s   fa0, fa0, ft1  # fa0 = degrees_f - 32
 	fmul.s   fa0, ft0, fa0  # fa0 = 0.555555 * fa0

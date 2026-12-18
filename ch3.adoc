@@ -49,12 +49,17 @@ There are additional pseudoinstructions in the form of beq/bne/blt/bgt/ble/bge +
 are syntactic sugar to compare a register against 0, ie the 0 register.
 
 So the following:
+
+[source,riscv,linenums]
 ----
 	beq      t0, x0, label
 	bne      t1, x0, label
 	blt      t2, x0, label
 ----
+
 would be equivalent to:
+
+[source,riscv,linenums]
 ----
 	beqz     t0, label
 	bnez     t1, label

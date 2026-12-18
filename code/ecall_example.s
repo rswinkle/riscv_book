@@ -11,11 +11,11 @@ ageplusheight: .asciz "Your age + height = "
 
 .text
 main:
-	li    a7, 4      # print string
+	li    a7, 4           # print string
 	la    a0, nameprompt  # load address of string to print into a7
 	ecall
 
-	li    a7, 8      # read string
+	li    a7, 8           # read string
 	la    a0, name
 	li    a1, 50
 	ecall
@@ -42,21 +42,21 @@ main:
 	la    a0, ask_height
 	ecall
 
-	li    a7, 5   # read integer
+	li    a7, 5       # read integer
 	ecall
-	add   t0, t0, a0 # t0 += height
+	add   t0, t0, a0  # t0 += height
 
 	li    a7, 4
 	la    a0, ageplusheight
 	ecall
 
-	li    a7, 1  # print int
+	li    a7, 1   # print int
 	mv    a0, t0  # a0 = age + height
 	ecall
 
 	# print newline
-	li    a7, 11   # print char
-	li    a0, 10   # ascii value of '\n'
+	li    a7, 11     # print char
+	li    a0, 10     # ascii value of '\n'
 	ecall
 
 	li    a7, 10     # exit ecall

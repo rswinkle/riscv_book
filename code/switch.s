@@ -20,15 +20,15 @@ main:
 	la      a0, enter_grade
 	ecall
 
-	li      a7, 12    # read char
+	li      a7, 12                  # read char
 	ecall
 
-	li      t2, 5    # f is at index 5
+	li      t2, 5                   # f is at index 5
 
 	la      t0, switch_labels
-	addi    t1, a0, -65   # t1 = grade - 'A'
+	addi    t1, a0, -65             # t1 = grade - 'A'
 	blt     t1, x0, default_label   # if (grade-'A' < 0) goto default
-	bgt     t1, t2, default_label  # if (grade-'A' > 5) goto default
+	bgt     t1, t2, default_label   # if (grade-'A' > 5) goto default
 
 	slli    t1, t1, 2     # offset *= 4 (sizeof(word))
 	add     t0, t0, t1    # t0 = switch_labels + byte_offset = &switch_labels[grade-'A']

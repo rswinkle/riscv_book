@@ -1973,11 +1973,11 @@ ageplusheight: .asciz &quot;Your age + height = &quot;
 
 .text
 main:
-	li    a7, 4      # print string
+	li    a7, 4           # print string
 	la    a0, nameprompt  # load address of string to print into a7
 	ecall
 
-	li    a7, 8      # read string
+	li    a7, 8           # read string
 	la    a0, name
 	li    a1, 50
 	ecall
@@ -2004,21 +2004,21 @@ main:
 	la    a0, ask_height
 	ecall
 
-	li    a7, 5   # read integer
+	li    a7, 5       # read integer
 	ecall
-	add   t0, t0, a0 # t0 += height
+	add   t0, t0, a0  # t0 += height
 
 	li    a7, 4
 	la    a0, ageplusheight
 	ecall
 
-	li    a7, 1  # print int
+	li    a7, 1   # print int
 	mv    a0, t0  # a0 = age + height
 	ecall
 
 	# print newline
-	li    a7, 11   # print char
-	li    a0, 10   # ascii value of &#39;\n&#39;
+	li    a7, 11     # print char
+	li    a0, 10     # ascii value of &#39;\n&#39;
 	ecall
 
 	li    a7, 10     # exit ecall
@@ -2222,9 +2222,12 @@ are syntactic sugar to compare a register against 0, ie the 0 register.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre>	beq      t0, x0, label
+<pre class="pygments highlight"><code data-lang="riscv"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span>	beq      t0, x0, label
 	bne      t1, x0, label
-	blt      t2, x0, label</pre>
+	blt      t2, x0, label
+</pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -2232,9 +2235,12 @@ are syntactic sugar to compare a register against 0, ie the 0 register.</p>
 </div>
 <div class="listingblock">
 <div class="content">
-<pre>	beqz     t0, label
+<pre class="pygments highlight"><code data-lang="riscv"><div class="lineno"><table class="linenotable"><tr><td class="linenos"><div class="linenodiv"><pre><span class="normal">1</span>
+<span class="normal">2</span>
+<span class="normal">3</span></pre></div></td><td class="code"><div><pre><span></span>	beqz     t0, label
 	bnez     t1, label
-	bltz     t2, label</pre>
+	bltz     t2, label
+</pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
 <div class="paragraph">
@@ -3350,17 +3356,17 @@ multidimensional arrays.</p>
 <span class="normal"> 9</span>
 <span class="normal">10</span>
 <span class="normal">11</span>
-<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span>	li    t0, 0     # total = 0
-	li    t1, 0     # i = 0
-	la    t2, numbers   # t2 = numbers
+<span class="normal">12</span></pre></div></td><td class="code"><div><pre><span></span>	li    t0, 0              # total = 0
+	li    t1, 0              # i = 0
+	la    t2, numbers        # t2 = numbers
 	li    t3, 10
 sum_loop:
-	slli  t4, t1, 2   # t4 = i*sizeof(int) == i*4
-	add   t4, t4, t2  # t4 = &amp;numbers[i]
-	lw    t4, 0(t4)   # t4 = numbers[i]
-	add   t0, t0, t4  # total += numbers[i]
+	slli  t4, t1, 2          # t4 = i*sizeof(int) == i*4
+	add   t4, t4, t2         # t4 = &amp;numbers[i]
+	lw    t4, 0(t4)          # t4 = numbers[i]
+	add   t0, t0, t4         # total += numbers[i]
 
-	addi  t1, t1, 1   # i++
+	addi  t1, t1, 1          # i++
 	blt   t1, t3, sum_loop   # while (i &lt; 10)
 </pre></div></td></tr></table></div></code></pre>
 </div>
@@ -3450,16 +3456,16 @@ in C deal in increments of the byte size of the type, so <code>p++</code> is rea
 <span class="normal"> 8</span>
 <span class="normal"> 9</span>
 <span class="normal">10</span>
-<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span>	li     t0, 0     # total = 0
-	li     t1, 0     # i = 0
-	la     t2, numbers   # p = numbers
+<span class="normal">11</span></pre></div></td><td class="code"><div><pre><span></span>	li     t0, 0              # total = 0
+	li     t1, 0              # i = 0
+	la     t2, numbers        # p = numbers
 	li     t3, 10
 sum_loop:
-	lw     t4, 0(t2)    # t4 = *p
-	add    t0, t0, t4   # total += *p
+	lw     t4, 0(t2)          # t4 = *p
+	add    t0, t0, t4         # total += *p
 
-	addi   t1, t1, 1    # i++
-	addi   t2, t2, 4    # p++  ie p += sizeof(int)
+	addi   t1, t1, 1          # i++
+	addi   t2, t2, 4          # p++  ie p += sizeof(int)
 	blt    t1, t3, sum_loop   # while (i &lt; 10)
 </pre></div></td></tr></table></div></code></pre>
 </div>
@@ -3510,14 +3516,14 @@ on many C&#43;&#43; data structures when using iterators.  Now the RISC-V versio
 <span class="normal">6</span>
 <span class="normal">7</span>
 <span class="normal">8</span>
-<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span>	li     t0, 0        # total = 0
-	la     t2, numbers  # p = numbers
-	addi   t3, t2, 40   # end = &amp;numbers[10] = numbers + 10*sizeof(int)
+<span class="normal">9</span></pre></div></td><td class="code"><div><pre><span></span>	li     t0, 0              # total = 0
+	la     t2, numbers        # p = numbers
+	addi   t3, t2, 40         # end = &amp;numbers[10] = numbers + 10*sizeof(int)
 sum_loop:
-	lw     t4, 0(t2)    # t4 = *p
-	add    t0, t0, t4   # total += *p
+	lw     t4, 0(t2)          # t4 = *p
+	add    t0, t0, t4         # total += *p
 
-	addi   t2, t2, 4    # p++  ie p += sizeof(int)
+	addi   t2, t2, 4          # p++  ie p += sizeof(int)
 	blt    t2, t3, sum_loop   # while (p &lt; end)
 </pre></div></td></tr></table></div></code></pre>
 </div>
@@ -3615,13 +3621,13 @@ look like this:</p>
 <span class="normal">10</span>
 <span class="normal">11</span>
 <span class="normal">12</span>
-<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span>	la     t0, array    # p = &amp;array[0]
-	li     t1, 0        # i = 0
-	mul    t2, a0, a1   # t2 = rows * cols
+<span class="normal">13</span></pre></div></td><td class="code"><div><pre><span></span>	la     t0, array      # p = &amp;array[0]
+	li     t1, 0          # i = 0
+	mul    t2, a0, a1     # t2 = rows * cols
 loop:
-	div    t3, t1, a1   # r = i / cols
-	rem    t4, t1, a1   # c = i % cols
-	add    t3, t3, t4    # t3 = r + c
+	div    t3, t1, a1     # r = i / cols
+	rem    t4, t1, a1     # c = i % cols
+	add    t3, t3, t4     # t3 = r + c
 
 	sw     t3, 0(t0)      # array[i] = *p = r + c
 
@@ -3659,20 +3665,20 @@ the 1D arrangement of memory and pointer iterators):</p>
 <span class="normal">11</span>
 <span class="normal">12</span>
 <span class="normal">13</span>
-<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span>	la     t0, array    # p = &amp;array[0]
-	li     t1, 0        # i = 0
+<span class="normal">14</span></pre></div></td><td class="code"><div><pre><span></span>	la     t0, array         # p = &amp;array[0]
+	li     t1, 0             # i = 0
 looprows:
-	li     t2, 0        # j = 0
+	li     t2, 0             # j = 0
 loopcols:
-	add    t3, t1, t2     # t3 = i + j
-	sw     t3, 0(t0)      # array[i][j] = *p = i + j
+	add    t3, t1, t2        # t3 = i + j
+	sw     t3, 0(t0)         # array[i][j] = *p = i + j
 
 	addi   t2, t2, 1         # j++
 	addi   t0, t0, 4         # p++ (keep p in sync with i and j, aka p = &amp;array[i][j])
 	blt    t2, a1, loopcols  # while (j &lt; cols)
 
-	addi   t1, t1, 1          # i++
-	blt    t1, a0, looprows   # while (i &lt; rows)
+	addi   t1, t1, 1         # i++
+	blt    t1, a0, looprows  # while (i &lt; rows)
 </pre></div></td></tr></table></div></code></pre>
 </div>
 </div>
@@ -3704,24 +3710,24 @@ translation below:</p>
 <span class="normal">18</span>
 <span class="normal">19</span>
 <span class="normal">20</span>
-<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span>	la     t0, array    # p = &amp;array[0]
-	li     t1, 0        # i = 0
+<span class="normal">21</span></pre></div></td><td class="code"><div><pre><span></span>	la     t0, array          # p = &amp;array[0]
+	li     t1, 0              # i = 0
 looprows:
-	li     t2, 0        # j = 0
+	li     t2, 0              # j = 0
 loopcols:
-	add    t3, t1, t2    # t3 = i + j
+	add    t3, t1, t2         # t3 = i + j
 
 	# need to calculate the byte offset of element array[i][j]
-	mul    t4, t1, a1      # t4 = i * cols
-	add    t4, t4, t2      # t4 = i * cols + j
-	slli   t4, t4, 2       # t4 = (i * cols + j) * sizeof(int)
+	mul    t4, t1, a1         # t4 = i * cols
+	add    t4, t4, t2         # t4 = i * cols + j
+	slli   t4, t4, 2          # t4 = (i * cols + j) * sizeof(int)
 
-	add    t4, t4, t0      # t4 = &amp;array[i][j] (calculated as array + (i*cols + j)*4)
+	add    t4, t4, t0         # t4 = &amp;array[i][j] (calculated as array + (i*cols + j)*4)
 
-	sw     t3, 0(t4)       # array[i][j] = i + j
+	sw     t3, 0(t4)          # array[i][j] = i + j
 
-	addi   t2, t2, 1         # j++
-	blt    t2, a1, loopcols  # while (j &lt; cols)
+	addi   t2, t2, 1          # j++
+	blt    t2, a1, loopcols   # while (j &lt; cols)
 
 	addi   t1, t1, 1          # i++
 	blt    t1, a0, looprows   # while (i &lt; rows)
@@ -4370,7 +4376,7 @@ print_letters:
 	li      a7, 11            # print character
 pl_loop:
 	ecall
-	addi    a1, a1, -1       # count--
+	addi    a1, a1, -1        # count--
 	bgt     a1, x0, pl_loop   # while (count &gt; 0)
 
 	li      a0, 10            # &#39;\n&#39;
@@ -4387,11 +4393,11 @@ save_vals:
 	sw      s0, 4(sp)
 	sw      s1, 8(sp)
 
-	li      s0, 0  # i = 0
+	li      s0, 0            # i = 0
 	li      s1, 10
 sv_loop:
-	addi    a0, s0, 65   # i + &#39;A&#39;
-	addi    a1, s0, 1    # i + 1
+	addi    a0, s0, 65       # i + &#39;A&#39;
+	addi    a1, s0, 1        # i + 1
 	jal     print_letters
 
 	addi    s0, s0, 1        # i++
@@ -4487,17 +4493,17 @@ fib:
 	li      t0, 1
 	ble     a0, t0, exit_fib  # if (n &lt;= 1) goto exit_fib (ie return n)
 
-	mv      s0, a0        # save n
+	mv      s0, a0            # save n
 
 	addi    a0, a0, -2
-	jal     fib           # fib(n-2)
+	jal     fib               # fib(n-2)
 
-	addi    t0, s0, -1    # calc n-1 first so we can use s0 to save fib(n-2)
-	mv      s0, a0        # save return of fib(n-2) in s0
-	mv      a0, t0        # copy n-1 to a0
-	jal     fib           # fib(n-1)
+	addi    t0, s0, -1        # calc n-1 first so we can use s0 to save fib(n-2)
+	mv      s0, a0            # save return of fib(n-2) in s0
+	mv      a0, t0            # copy n-1 to a0
+	jal     fib               # fib(n-1)
 
-	add     a0, a0, s0    #  a0 = fib(n-1) + fib(n-2)
+	add     a0, a0, s0        #  a0 = fib(n-1) + fib(n-2)
 
 exit_fib:
 	lw      ra, 0(sp)
@@ -4990,11 +4996,11 @@ fahrenheit2celsius: .float 0.5555555
 # float convert_F2C(float degrees_f)
 convert_F2C:
 	la       t0, fahrenheit2celsius
-	flw      ft0, 0(t0)    # get conversion factor
+	flw      ft0, 0(t0)     # get conversion factor
 
 	# C = (F - 32) * 5/9
 	li       t0, 32
-	fcvt.s.w ft1, t0       # convert to 32.0
+	fcvt.s.w ft1, t0        # convert to 32.0
 
 	fsub.s   fa0, fa0, ft1  # fa0 = degrees_f - 32
 	fmul.s   fa0, ft0, fa0  # fa0 = 0.555555 * fa0
@@ -5654,15 +5660,15 @@ main:
 	la      a0, enter_grade
 	ecall
 
-	li      a7, 12    # read char
+	li      a7, 12                  # read char
 	ecall
 
-	li      t2, 5    # f is at index 5
+	li      t2, 5                   # f is at index 5
 
 	la      t0, switch_labels
-	addi    t1, a0, -65   # t1 = grade - &#39;A&#39;
+	addi    t1, a0, -65             # t1 = grade - &#39;A&#39;
 	blt     t1, x0, default_label   # if (grade-&#39;A&#39; &lt; 0) goto default
-	bgt     t1, t2, default_label  # if (grade-&#39;A&#39; &gt; 5) goto default
+	bgt     t1, t2, default_label   # if (grade-&#39;A&#39; &gt; 5) goto default
 
 	slli    t1, t1, 2     # offset *= 4 (sizeof(word))
 	add     t0, t0, t1    # t0 = switch_labels + byte_offset = &amp;switch_labels[grade-&#39;A&#39;]
@@ -5828,21 +5834,21 @@ arguments:  .asciz &quot; command line arguments:\n&quot;
 
 .text
 main:
-	mv        t0, a0  # save argc
+	mv        t0, a0            # save argc
 
 	li        a7, 4
 	la        a0, there_are
 	ecall
 
 	mv        a0, t0
-	li        a7, 1   # print int
+	li        a7, 1             # print int
 	ecall
 
 	li        a7, 4
 	la        a0, arguments
 	ecall
 
-	li        t1, 0   # i = 0
+	li        t1, 0             # i = 0
 	j         arg_loop_test
 
 arg_loop:
@@ -5851,11 +5857,11 @@ arg_loop:
 	ecall
 
 	li        a7, 11
-	li        a0, 10    # &#39;\n&#39;
+	li        a0, 10            # &#39;\n&#39;
 	ecall
 
-	addi      t1, t1, 1   # i++
-	addi      a1, a1, 4    # argv++ ie a1 = &amp;argv[i]
+	addi      t1, t1, 1         # i++
+	addi      a1, a1, 4         # argv++ ie a1 = &amp;argv[i]
 arg_loop_test:
 	blt       t1, t0, arg_loop  # while (i &lt; argc)
 
@@ -6146,21 +6152,21 @@ arguments:  .asciz &quot; command line arguments:\n&quot;
 
 .text
 main:
-	mv        t0, a0  # save argc
+	mv        t0, a0            # save argc
 
 	li        a7, 4
 	la        a0, there_are
 	ecall
 
 	mv        a0, t0
-	li        a7, 1   # print int
+	li        a7, 1             # print int
 	ecall
 
 	li        a7, 4
 	la        a0, arguments
 	ecall
 
-	li        t1, 0   # i = 0
+	li        t1, 0             # i = 0
 	j         arg_loop_test
 
 arg_loop:
@@ -6169,11 +6175,11 @@ arg_loop:
 	ecall
 
 	li        a7, 11
-	li        a0, 10    # &#39;\n&#39;
+	li        a0, 10            # &#39;\n&#39;
 	ecall
 
-	addi      t1, t1, 1   # i++
-	addi      a1, a1, 4    # argv++ ie a1 = &amp;argv[i]
+	addi      t1, t1, 1         # i++
+	addi      a1, a1, 4         # argv++ ie a1 = &amp;argv[i]
 arg_loop_test:
 	blt       t1, t0, arg_loop  # while (i &lt; argc)
 
@@ -6234,10 +6240,7 @@ arg_loop_test:
 <span class="normal">45</span>
 <span class="normal">46</span>
 <span class="normal">47</span>
-<span class="normal">48</span>
-<span class="normal">49</span>
-<span class="normal">50</span>
-<span class="normal">51</span></pre></div></td><td class="code"><div><pre><span></span>
+<span class="normal">48</span></pre></div></td><td class="code"><div><pre><span></span>
 # RARS .data (like MARS) always starts at 0x10010000, whether pseudoinstructions
 # are on or not.
 
@@ -6250,39 +6253,36 @@ arguments:  .asciz &quot; command line arguments:\n&quot;
 
 .globl main
 main:
-	or        t0, x0, a0  # save argc
+	or        t0, x0, a0   # save argc
 
 	ori       a7, x0, 4
 
-	#la        a0, there_are
-	lui       a0, 0x10010    # there_are is at beginning of data so just lui, lower is 0
+	lui       a0, 0x10010  # there_are is at beginning of data so just lui, lower is 0
 	ecall
 
 	or        a0, x0, t0
-	ori       a7, x0, 1   # print int
+	ori       a7, x0, 1    # print int
 	ecall
 
 	ori       a7, x0, 4
 	lui       a0, 0x10010
 	ori       a0, a0, 11   # 11 is length in bytes of &quot;There are &quot; 10 chars + &#39;\0&#39;
-	#la        a0, arguments
 	ecall
 
-	ori       t1, x0, 0   # i = 0
-	#j         arg_loop_test
+	ori       t1, x0, 0    # i = 0
 	jal       x0, arg_loop_test
 
 arg_loop:
-	ori       a7, x0, 4     # print string for argv[i]
+	ori       a7, x0, 4         # print string for argv[i]
 	lw        a0, 0(a1)
 	ecall
 
 	ori       a7, x0, 11
-	ori       a0, x0, 10    # &#39;\n&#39;
+	ori       a0, x0, 10        # &#39;\n&#39;
 	ecall
 
-	addi      t1, t1, 1    # i++
-	addi      a1, a1, 4    # argv++ ie a1 = &amp;argv[i]
+	addi      t1, t1, 1         # i++
+	addi      a1, a1, 4         # argv++ ie a1 = &amp;argv[i]
 arg_loop_test:
 	blt       t1, t0, arg_loop  # while (i &lt; argc)
 
@@ -6540,21 +6540,21 @@ arguments:  .asciz &quot; command line arguments:\n&quot;
 
 .text
 main:
-	mv        t0, a0  # save argc
+	mv        t0, a0            # save argc
 
 	li        a7, 4
 	la        a0, there_are
 	ecall
 
 	mv        a0, t0
-	li        a7, 1   # print int
+	li        a7, 1             # print int
 	ecall
 
 	li        a7, 4
 	la        a0, arguments
 	ecall
 
-	li        t1, 0   # i = 0
+	li        t1, 0             # i = 0
 	j         arg_loop_test
 
 arg_loop:
@@ -6563,11 +6563,11 @@ arg_loop:
 	ecall
 
 	li        a7, 11
-	li        a0, 10    # &#39;\n&#39;
+	li        a0, 10            # &#39;\n&#39;
 	ecall
 
-	addi      t1, t1, 1   # i++
-	addi      a1, a1, 4    # argv++ ie a1 = &amp;argv[i]
+	addi      t1, t1, 1         # i++
+	addi      a1, a1, 4         # argv++ ie a1 = &amp;argv[i]
 arg_loop_test:
 	blt       t1, t0, arg_loop  # while (i &lt; argc)
 
@@ -6633,22 +6633,22 @@ arguments:  .asciiz &quot; command line arguments:\n&quot;
 .text
 
 main:
-	mv      t0, a0  # save argc
-	mv      t2, a1  # save argv
+	mv      t0, a0            # save argc
+	mv      t2, a1            # save argv
 
-	li      a0, 4           # print str
+	li      a0, 4             # print str
 	la      a1, there_are
 	ecall
 
 	mv      a1, t0
-	li      a0, 1   # print int
+	li      a0, 1             # print int
 	ecall
 
 	li      a0, 4
 	la      a1, arguments
 	ecall
 
-	li      t1, 0   # i = 0
+	li      t1, 0             # i = 0
 	j       arg_loop_test
 
 arg_loop:
@@ -6657,11 +6657,11 @@ arg_loop:
 	ecall
 
 	li      a0, 11
-	li      a1, 10    # &#39;\n&#39;
+	li      a1, 10            # &#39;\n&#39;
 	ecall
 
-	addi    t1, t1, 1   # i++
-	addi    t2, t2, 4    # argv++ ie t2 = &amp;argv[i]
+	addi    t1, t1, 1         # i++
+	addi    t2, t2, 4         # argv++ ie t2 = &amp;argv[i]
 arg_loop_test:
 	blt     t1, t0, arg_loop  # while (i &lt; argc)
 

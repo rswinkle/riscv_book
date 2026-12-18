@@ -115,7 +115,7 @@ print_letters:
 	li      a7, 11            # print character
 pl_loop:
 	ecall
-	addi    a1, a1, -1       # count--
+	addi    a1, a1, -1        # count--
 	bgt     a1, x0, pl_loop   # while (count > 0)
 
 	li      a0, 10            # '\n'
@@ -132,11 +132,11 @@ save_vals:
 	sw      s0, 4(sp)
 	sw      s1, 8(sp)
 
-	li      s0, 0  # i = 0
+	li      s0, 0            # i = 0
 	li      s1, 10
 sv_loop:
-	addi    a0, s0, 65   # i + 'A'
-	addi    a1, s0, 1    # i + 1
+	addi    a0, s0, 65       # i + 'A'
+	addi    a1, s0, 1        # i + 1
 	jal     print_letters
 
 	addi    s0, s0, 1        # i++
@@ -161,17 +161,17 @@ fib:
 	li      t0, 1
 	ble     a0, t0, exit_fib  # if (n <= 1) goto exit_fib (ie return n)
 
-	mv      s0, a0        # save n
+	mv      s0, a0            # save n
 
 	addi    a0, a0, -2
-	jal     fib           # fib(n-2)
+	jal     fib               # fib(n-2)
 
-	addi    t0, s0, -1    # calc n-1 first so we can use s0 to save fib(n-2)
-	mv      s0, a0        # save return of fib(n-2) in s0
-	mv      a0, t0        # copy n-1 to a0
-	jal     fib           # fib(n-1)
+	addi    t0, s0, -1        # calc n-1 first so we can use s0 to save fib(n-2)
+	mv      s0, a0            # save return of fib(n-2) in s0
+	mv      a0, t0            # copy n-1 to a0
+	jal     fib               # fib(n-1)
 
-	add     a0, a0, s0    #  a0 = fib(n-1) + fib(n-2)
+	add     a0, a0, s0        #  a0 = fib(n-1) + fib(n-2)
 
 exit_fib:
 	lw      ra, 0(sp)

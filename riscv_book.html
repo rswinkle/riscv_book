@@ -3951,7 +3951,7 @@ epilogue).  Then we store the current <code>ra</code> in that space at the new t
 stack.  Then before we exit we have to load it back and pop the stack.</p>
 </div>
 <div class="paragraph">
-<p>If we didn&#8217;t save and restore <code>ra</code> we would jump to the <code>li</code> on line 7 when we
+<p>If we didn&#8217;t save and restore <code>ra</code> we would jump to the <code>li</code> on line 8 when we
 do our <code>ret</code> and then we&#8217;d be in an infinite loop.</p>
 </div>
 <div class="paragraph">
@@ -4378,7 +4378,7 @@ but here are the most important/useful ones:</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Store</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">fsw,fsd</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fsw rd, n(rs1)</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>fsw rs2, n(rs1)</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">M[R[rs1]+n] = F[rs2]</p></td>
 </tr>
 <tr>
@@ -5726,7 +5726,7 @@ a pseudoinstruction in the first place is that an address is 32 bits.  That&#821
 the size of a whole instruction.  Clearly there&#8217;s no way to represent a whole
 address and anything else at the same time.  The lower right corner of the
 greensheet has the actual formats of the 6 different types of instructions and
-even the U and UJ formats still needs 12 bits for the opcode and destination.
+even the U and UJ formats still need 12 bits for the opcode and destination.
 This is why <code>lui</code> (and <code>auipc</code>) exists,
 in order to facilitate getting a full address into a register by doing it in two
 halves, 20 + 12.  The lower 12 can be placed with <code>addi</code> or <code>ori</code> after the <code>lui</code>.</p>
@@ -6498,7 +6498,7 @@ the examples to run in Venus.  Hopefully Berkeley will decide to switch to RARS 
 <p><a href="http://www.robertwinkler.com/">Robert Winkler</a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter3</p>
+<p>&#160;</p>
 </div></div></td>
 </tr>
 </tbody>
@@ -6514,18 +6514,18 @@ the examples to run in Venus.  Hopefully Berkeley will decide to switch to RARS 
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter4</p>
-</div></div></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter5</p>
-</div></div></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p><a href="http://portablegl.com/">PortableGL</a></p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>&#160;</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>&#160;</p>
 </div></div></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter7</p>
+<p>&#160;</p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>&#160;</p>
@@ -6551,21 +6551,21 @@ the examples to run in Venus.  Hopefully Berkeley will decide to switch to RARS 
 <p><a href="http://www.robertwinkler.com/projects/sdl_img.html">sdl_img</a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter9</p>
+<p>&#160;</p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter10</p>
+<p>&#160;</p>
 </div></div></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter11</p>
+<p>&#160;</p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter12</p>
+<p>&#160;</p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter13</p>
+<p>&#160;</p>
 </div></div></td>
 </tr>
 </tbody>
@@ -6581,29 +6581,29 @@ the examples to run in Venus.  Hopefully Berkeley will decide to switch to RARS 
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter14</p>
+<p>&#160;</p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter15</p>
+<p>&#160;</p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter16</p>
-</div></div></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter17</p>
-</div></div></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter18</p>
-</div></div></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter19</p>
+<p>&#160;</p>
 </div></div></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter20</p>
+<p>&#160;</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>&#160;</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>&#160;</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>&#160;</p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>&#160;</p>
@@ -6632,34 +6632,34 @@ the examples to run in Venus.  Hopefully Berkeley will decide to switch to RARS 
 <p><a href="http://chaw.eip10.org/">Sudarshan S Chawathe</a></p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter23</p>
+<p>&#160;</p>
 </div></div></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter24</p>
+<p>&#160;</p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter25</p>
+<p>&#160;</p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter26</p>
-</div></div></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter27</p>
-</div></div></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter28</p>
-</div></div></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter29</p>
+<p>&#160;</p>
 </div></div></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>supporter30</p>
+<p>&#160;</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>&#160;</p>
+</div></div></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>&#160;</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>&#160;</p>
 </div></div></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>&#160;</p>

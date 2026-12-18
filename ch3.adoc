@@ -86,7 +86,7 @@ the if statement is arbitrary.
 	a *= 2;
 ----
 
-Now in RISC-V, let's assume that a is in `t0`.  The tranlation would look
+Now in RISC-V, let's assume that a is in `t0`.  The translation would look
 like this:
 
 [source,riscv,linenums]
@@ -179,10 +179,10 @@ greater_0:
 
 You can see how the first swaps the order of the actual code which keeps the
 actual conditions the same as in C, while the second does what we discussed
-before and inverts the condition in order keep the blocks in the same
+before and inverts the condition to keep the blocks in the same
 order.  In both cases, an extra unconditional branch and label are necessary
 so we don't fall through the else case.  This is inefficient and wasteful,
-not to mention complicates the code unecessarily.  Remember how our job
+not to mention complicates the code unnecessarily.  Remember how our job
 is to match the behavior, not the exact structure?  Imagine how we could
 rewrite it in C to simplify the logic:
 
@@ -211,7 +211,7 @@ subtracting 50 has to be the default since setting b to 100 overwrites
 the original value which we'd need if we were supposed to subtract 50 instead.
 In cases where you can't avoid destructive changes (like where the condition and the
 code are using/modifying the same variable), you can use a temporary variable;
-i.e. copy the value into a spare register.  You still save yourself an unecessary
+i.e. copy the value into a spare register.  You still save yourself an unnecessary
 jump and label.
 
 ==== Compound Conditions
@@ -247,7 +247,7 @@ That didn't help us much because we still don't know how to handle that compound
 condition.  In fact we've made it more complicated.  If only there were
 a way to convert it to *or* instead of *and*.  Why would we want that?  Because,
 while both *and* and *or* in C allow for short circuit evaluation (where
-the result of the whole expression is known early and the rest of expression
+the result of the whole expression is known early and the rest of the expression
 is not evaluated), with *or*, it short circuits on success while *and* short
 circuits on failure.  What does that mean?  It means that with *or*, the whole
 expression is true the second a single true term is found, while with *and*
@@ -392,7 +392,7 @@ What about mixed compound statements?
 
 Well, the first thing to remember is that `&&` has a higher priority than `||`,
 which is why most compilers these days will give a warning for the above code
-about putting parenthesis around the `&&` expression to show you meant it (even
+about putting parentheses around the `&&` expression to show you meant it (even
 though it's completely legal as is).
 
 So with that in mind, let's change it to jump format to better see what we

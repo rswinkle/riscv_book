@@ -38,7 +38,7 @@ in the following table:
 
 | .string | NA | alias for .asciz
 
-| .space  | NA | typeless, unitinialized space, can be used for any type/array
+| .space  | NA | typeless, uninitialized space, can be used for any type/array
 |===
 
 
@@ -96,7 +96,7 @@ variables yourself with the appropriate environment calls.
 === Arrays
 
 Obviously strings are special cases that can be handled with `.ascii` or `.asciz`
-(or the alias `.string`) for literals, but for other types or user inputed strings
+(or the alias `.string`) for literals, but for other types or user-inputted strings
 how do we do it?
 
 The first way, which was demonstrated in the snippet above is to use `.space`

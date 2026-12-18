@@ -1,6 +1,6 @@
 :one_return: footnote:[I do not agree with an ironclad "one return" policy in higher level languages.  Sometimes returning early results in cleaner code, sometimes not.  Similarly, `goto` is not evil and there are rare cases where using it creates the best code.]
 :zero_reg: footnote:[Obviously the zero register is not really a variable.  I never understood how people could say "const variable" with a straight face, it's literally an oxymoron.]
-:64_bit: footnote:[RARS does support 64 bit I think TODO]
+:64_bit: footnote:[RARS does support 64 bit (https://github.com/TheThirdOne/rars/wiki/Differences-between-32-bit-and-64-bit-modes) but I wouldn't bother with it.]
 
 == Chapter 5: Functions and the RISC-V Calling Convention
 
@@ -264,8 +264,8 @@ because I can copy-paste the line with a single character change for the
 epilogue).  Then we store the current `ra` in that space at the new top of the
 stack.  Then before we exit we have to load it back and pop the stack.
 
-If we didn't save and restore `ra` we would jump to line 7 when we do our
-`ret` and then we'd be in an infinite loop.
+If we didn't save and restore `ra` we would jump to the `li` on line 7 when we
+do our `ret` and then we'd be in an infinite loop.
 
 Next we have the second case, where we need to preserve regular local values
 across a function call.
@@ -337,8 +337,9 @@ include::code/calling.s[tag=fib]
 Notice how we don't have to save `n` any sooner than necessary, ie right before
 we have to use `a0` to setup the first recursive call.  Also, the ordering of
 lines 16-18 is important.  We needed the original `n` to calculate `n-1` but
-once that's in `a0` ready for the call, because we won't need `n` again afterward,
-we can now use `s0` to preserve the return value of the first call.
+once that's in `t0`, because we won't need `n` again afterward, we can now use
+`s0` to preserve the return value of the first call copying it from `a0` before
+finally putting `n-1` in `a0` for the second call.
 
 Some of you, if you were paying attention, might point out that you could save
 a few instructions of performance if you moved the base case testing before the

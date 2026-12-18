@@ -513,8 +513,8 @@ pre.pygments .tok-il { color: #666666 } /* Literal.Number.Integer.Long */
 <div class="details">
 <span id="author" class="author">Robert Winkler</span><br>
 <span id="email" class="email"><a href="mailto:books@robertwinkler.com">books@robertwinkler.com</a></span><br>
-<span id="revnumber">version 1.0.14,</span>
-<span id="revdate">2026-12-13</span>
+<span id="revnumber">version 1.0.15,</span>
+<span id="revdate">2026-12-17</span>
 </div>
 <div id="toc" class="toc">
 <div id="toctitle">Table of Contents</div>
@@ -730,7 +730,7 @@ book, it is definitely preferable to have at least some experience in a higher
 level imperative programming language. I say imperative, because programming
 in assembly is the antithesis of functional programming; everything is about
 state, with each line changing the state of the CPU and sometimes memory. Given
-that, experience in functional languages like Lisp, Scheme etc. are less helpful
+that, experience in functional languages like Lisp, Scheme etc. is less helpful
 than experience in C/C&#43;&#43;, Java, Python, Javascript etc.</p>
 </div>
 <div class="paragraph">
@@ -796,8 +796,7 @@ extent in your career so it also makes sense to get used to it asap.</p>
 <div class="paragraph">
 <p>That being said, Windows does now have WSL so you can get the full Ubuntu or Debian
 or Fedora etc. terminal based system on Windows without having to setup a real
-virtual machine (or dealing with the slowdown that would cause). I&#8217;ve even heard
-that they&#8217;ll get support for Linux GUI programs soon.</p>
+virtual machine (or dealing with the slowdown that would cause).</p>
 </div>
 <div class="paragraph">
 <p>MacOS on the other hand, is technically a Unix based system and you can use their
@@ -857,8 +856,8 @@ Get the jar <a href="https://inst.eecs.berkeley.edu/~cs61c/fa22/tools/venus-late
 <p>There are a few references that you should bookmark (or download) before you get started.
 The first is the
 <a href="https://raw.githubusercontent.com/rswinkle/riscv_book/master/references/riscv_greensheet.pdf">RISC-V Greensheet</a>.
-It&#8217;s possible you already have a physical copy of this as it&#8217;s actually the tearout from the Patterson
-and Hennessey textbook <a href="https://amzn.to/3i6Rj9p"><em>Computer Organization and Design RISC-V Edition</em></a>
+It&#8217;s possible you already have a physical copy of this as it&#8217;s actually the tear-out from the Patterson
+and Hennessy textbook <a href="https://amzn.to/3i6Rj9p"><em>Computer Organization and Design RISC-V Edition</em></a>
 that is commonly used in college courses.  Berkeley provides a similar
 <a href="https://raw.githubusercontent.com/rswinkle/riscv_book/master/references/reference-card.pdf">reference sheet</a>
 with the same information.</p>
@@ -1112,7 +1111,7 @@ in the following table:</p>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">.space</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">NA</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">typeless, unitinialized space, can be used for any type/array</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">typeless, uninitialized space, can be used for any type/array</p></td>
 </tr>
 </tbody>
 </table>
@@ -1196,7 +1195,7 @@ variables yourself with the appropriate environment calls.</p>
 <h3 id="_arrays">Arrays</h3>
 <div class="paragraph">
 <p>Obviously strings are special cases that can be handled with <code>.ascii</code> or <code>.asciz</code>
-(or the alias <code>.string</code>) for literals, but for other types or user inputed strings
+(or the alias <code>.string</code>) for literals, but for other types or user-inputted strings
 how do we do it?</p>
 </div>
 <div class="paragraph">
@@ -1698,7 +1697,7 @@ main:
 </div>
 </div>
 <div class="paragraph">
-<p>There a few things to note from the example.</p>
+<p>There are a few things to note from the example.</p>
 </div>
 <div class="paragraph">
 <p>We don&#8217;t declare global variables for age or height.  We could, but there&#8217;s no reason
@@ -1942,7 +1941,7 @@ the if statement is arbitrary.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>Now in RISC-V, let&#8217;s assume that a is in <code>t0</code>.  The tranlation would look
+<p>Now in RISC-V, let&#8217;s assume that a is in <code>t0</code>.  The translation would look
 like this:</p>
 </div>
 <div class="listingblock">
@@ -2075,10 +2074,10 @@ greater_0:
 <div class="paragraph">
 <p>You can see how the first swaps the order of the actual code which keeps the
 actual conditions the same as in C, while the second does what we discussed
-before and inverts the condition in order keep the blocks in the same
+before and inverts the condition to keep the blocks in the same
 order.  In both cases, an extra unconditional branch and label are necessary
 so we don&#8217;t fall through the else case.  This is inefficient and wasteful,
-not to mention complicates the code unecessarily.  Remember how our job
+not to mention complicates the code unnecessarily.  Remember how our job
 is to match the behavior, not the exact structure?  Imagine how we could
 rewrite it in C to simplify the logic:</p>
 </div>
@@ -2117,7 +2116,7 @@ subtracting 50 has to be the default since setting b to 100 overwrites
 the original value which we&#8217;d need if we were supposed to subtract 50 instead.
 In cases where you can&#8217;t avoid destructive changes (like where the condition and the
 code are using/modifying the same variable), you can use a temporary variable;
-i.e. copy the value into a spare register.  You still save yourself an unecessary
+i.e. copy the value into a spare register.  You still save yourself an unnecessary
 jump and label.</p>
 </div>
 </div>
@@ -2167,7 +2166,7 @@ for the opposite when we switch to assembly, so we need the equivalent of</p>
 condition.  In fact we&#8217;ve made it more complicated.  If only there were
 a way to convert it to <strong>or</strong> instead of <strong>and</strong>.  Why would we want that?  Because,
 while both <strong>and</strong> and <strong>or</strong> in C allow for short circuit evaluation (where
-the result of the whole expression is known early and the rest of expression
+the result of the whole expression is known early and the rest of the expression
 is not evaluated), with <strong>or</strong>, it short circuits on success while <strong>and</strong> short
 circuits on failure.  What does that mean?  It means that with <strong>or</strong>, the whole
 expression is true the second a single true term is found, while with <strong>and</strong>
@@ -2405,7 +2404,7 @@ bunch of extra labels and jumps for each term.</p>
 <div class="paragraph">
 <p>Well, the first thing to remember is that <code>&amp;&amp;</code> has a higher priority than <code>||</code>,
 which is why most compilers these days will give a warning for the above code
-about putting parenthesis around the <code>&amp;&amp;</code> expression to show you meant it (even
+about putting parentheses around the <code>&amp;&amp;</code> expression to show you meant it (even
 though it&#8217;s completely legal as is).</p>
 </div>
 <div class="paragraph">
@@ -2851,7 +2850,7 @@ we can do the same here, converting <code>for</code> to <code>while</code> in ou
 step before going to assembly.</p>
 </div>
 <div class="paragraph">
-<p>Speaking of "jump-form", lets apply it to the loop above:</p>
+<p>Speaking of "jump-form", let&#8217;s apply it to the loop above:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -3107,7 +3106,7 @@ is this:</p>
 <div class="paragraph">
 <p>In other words, we set <code>p</code> to point at the first element and then increment it every
 step to keep it pointing at <code>numbers[i]</code>.  Again, all mathematical operations on pointers
-in C deal in increments of the byte syze of the type, so <code>p++</code> is really adding <code>1*sizeof(int)</code>.</p>
+in C deal in increments of the byte size of the type, so <code>p++</code> is really adding <code>1*sizeof(int)</code>.</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -3136,7 +3135,7 @@ sum_loop:
 </div>
 </div>
 <div class="paragraph">
-<p>Now, that may not look much better, we only saved 1 instuction, and if we were
+<p>Now, that may not look much better, we only saved 1 instruction, and if we were
 looping through a string (aka an array of characters, <code>sizeof(char) == 1</code>) we wouldn&#8217;t
 have saved any.  However, imagine if we weren&#8217;t using <code>slli</code> to do the multiply but
 <code>mul</code>.  That would take 2 instructions, even if one could be above the loop.
@@ -3303,7 +3302,7 @@ loop:
 </div>
 </div>
 <div class="paragraph">
-<p>You might ask if it&#8217;s it worth it to convert it to a single loop when you still
+<p>You might ask if it&#8217;s worth it to convert it to a single loop when you still
 need the original <code>i</code> and <code>j</code> as if you were doing nested loops.  Generally, it is
 much nicer to avoid nested loops in assembly if you can.  There are many cases
 when you get the best of both worlds though.  If you&#8217;re doing a clear for example,
@@ -3952,8 +3951,8 @@ epilogue).  Then we store the current <code>ra</code> in that space at the new t
 stack.  Then before we exit we have to load it back and pop the stack.</p>
 </div>
 <div class="paragraph">
-<p>If we didn&#8217;t save and restore <code>ra</code> we would jump to line 7 when we do our
-<code>ret</code> and then we&#8217;d be in an infinite loop.</p>
+<p>If we didn&#8217;t save and restore <code>ra</code> we would jump to the <code>li</code> on line 7 when we
+do our <code>ret</code> and then we&#8217;d be in an infinite loop.</p>
 </div>
 <div class="paragraph">
 <p>Next we have the second case, where we need to preserve regular local values
@@ -4182,8 +4181,9 @@ exit_fib:
 <p>Notice how we don&#8217;t have to save <code>n</code> any sooner than necessary, ie right before
 we have to use <code>a0</code> to setup the first recursive call.  Also, the ordering of
 lines 16-18 is important.  We needed the original <code>n</code> to calculate <code>n-1</code> but
-once that&#8217;s in <code>a0</code> ready for the call, because we won&#8217;t need <code>n</code> again afterward,
-we can now use <code>s0</code> to preserve the return value of the first call.</p>
+once that&#8217;s in <code>t0</code>, because we won&#8217;t need <code>n</code> again afterward, we can now use
+<code>s0</code> to preserve the return value of the first call copying it from <code>a0</code> before
+finally putting <code>n-1</code> in <code>a0</code> for the second call.</p>
 </div>
 <div class="paragraph">
 <p>Some of you, if you were paying attention, might point out that you could save
@@ -4344,7 +4344,7 @@ can also see them in the table below:</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">f28-f31</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">ft8-ft11</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Temporaries</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Yes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No</p></td>
 </tr>
 </tbody>
 </table>
@@ -4379,7 +4379,7 @@ but here are the most important/useful ones:</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Store</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">fsw,fsd</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>fsw rd, n(rs1)</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">M[R[rs1]+n] = F[rd]</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">M[R[rs1]+n] = F[rs2]</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Move from Integer</p></td>
@@ -4480,7 +4480,7 @@ but here are the most important/useful ones:</p>
 </tbody>
 </table>
 <div class="paragraph">
-<p>Anywhere you see a [sd], use s or d for single or double precisision.</p>
+<p>Anywhere you see a [sd], use s or d for single or double precision.</p>
 </div>
 <div class="paragraph">
 <p>You only get equal, less than, and less than equal, but it&#8217;s easy enough to
@@ -4622,7 +4622,7 @@ blah:
 <div class="sect2">
 <h3 id="_functions_2">Functions</h3>
 <div class="paragraph">
-<p>Finally, lets do a simple example of writing a function that takes a float and
+<p>Finally, let&#8217;s do a simple example of writing a function that takes a float and
 returns a float.  I&#8217;m not going to bother doing one for doubles because it&#8217;d
 be effectively the same, or doing one that requires the stack, because the only
 differences from normal are a new set of registers and knowing which ones to save
@@ -4807,8 +4807,8 @@ you have to keep swapping back and forth between <code>.text</code> and <code>.d
 This can fall apart when you discover you forgot something or need to
 modify the code later and it&#8217;s often not worth changing all the registers
 you&#8217;re already using so you can maintain that nice sequence.  When that happens
-I&#8217;ll sometimes just pick the other end of sequence (ie <code>t6</code>, <code>a7</code>, or <code>s11</code>) since
-if it&#8217;s out of order I might as well make it obvious.</p>
+I&#8217;ll sometimes just pick the other end of the sequence (ie <code>t6</code>, <code>a7</code>, or <code>s11</code>)
+since if it&#8217;s out of order I might as well make it obvious.</p>
 </div>
 </li>
 <li>
@@ -4950,7 +4950,7 @@ readability in some cases (though I feel it can also make it worse or be a wash)
 </div>
 </div>
 <div class="paragraph">
-<p>Note that the parenthesis are optional on both the definitions and the calls, as are
+<p>Note that the parentheses are optional on both the definitions and the calls, as are
 the commas between parameters. However it is much more readable to always use them
 both to match traditional function definition and call syntax, and to differentiate
 between a macro call with no parameters, and a simple constant like we just covered
@@ -5092,8 +5092,8 @@ likely the programmer is to choose a <code>switch-case</code> statement instead.
 </div>
 </div>
 <div class="paragraph">
-<p>You could translate this to its eqivalent <code>if-else</code> chain and handle it like we
-cover in the chapter on branching.  However, imagine if this switch statment had
+<p>You could translate this to its equivalent <code>if-else</code> chain and handle it like we
+cover in the chapter on branching.  However, imagine if this switch statement had
 a dozen cases, two dozen etc.  The RISC-V code for that quickly becomes long and ugly.</p>
 </div>
 <div class="paragraph">
@@ -5111,7 +5111,7 @@ of label addresses, and using the variable to calculate an index in the table
 to use to jump to.</p>
 </div>
 <div class="paragraph">
-<p>The C eqivalent of that would look like this:</p>
+<p>The C equivalent of that would look like this:</p>
 </div>
 <div class="listingblock">
 <div class="content">
@@ -5373,7 +5373,7 @@ end_switch:
 </div>
 </div>
 <div class="paragraph">
-<p>You can see we can use the pseudoinstruction <code>jr</code> (jump register) to do the eqivalent
+<p>You can see we can use the pseudoinstruction <code>jr</code> (jump register) to do the equivalent
 of the computed goto statement in C.</p>
 </div>
 <div class="paragraph">
@@ -5555,7 +5555,7 @@ Program terminated by calling exit</code></pre>
 <div class="paragraph">
 <p>You can see that you have to pass "pa" (for "program arguments") to indicate that
 the following strings are arguments.  In the GUI, there is an option in
-"Settings" called "Program arguments provided to progam" which if selected will
+"Settings" called "Program arguments provided to program" which if selected will
 add a text box above the Text Segment for you to enter in the arguments to be
 passed.</p>
 </div>
@@ -5740,8 +5740,8 @@ halves, 20 + 12.  The lower 12 can be placed with <code>addi</code> or <code>ori
 <td class="content">
 RARS actually uses <code>auipc</code> not <code>lui</code> probably because that&#8217;s what the RISC-V
 spec says (also see top left on page 2 of the greensheet). They both can accomplish
-the same thing but the former is needed for PC-relative addressing which whereas
-lui is 0/absolute addressing. Since RARS works with absolute addressing
+the same thing but the <code>auipc</code> is needed for PC-relative addressing whereas
+<code>lui</code> is 0/absolute addressing. Since RARS works with absolute addressing
 the easier-to-use <code>lui</code> is fine.
 </td>
 </tr>
@@ -5750,14 +5750,14 @@ the easier-to-use <code>lui</code> is fine.
 <div class="paragraph">
 <p>That begs the question, what actually goes in the upper half?  Well, since
 we&#8217;re dealing with addresses in the <code>.data</code> section, the upper portion should
-match the upper part of address of the <code>.data</code> section.  In RARS the
+match the upper part of the address of the <code>.data</code> section.  In RARS the
 <code>.data</code> section starts at <code>0x10010000</code>.</p>
 </div>
 <div class="paragraph">
-<p>But what about the lower part of the address?  This involves counting the bytes
-from the top of <code>.data</code> to the label you want.  If all you have is words, halfs,
-floats, doubles, or space (with a round number), that&#8217;s fairly easy, but the
-second you have strings between the start and the label you want, it&#8217;s a bit
+<p>But what about the lower part of the address?  This involves counting the bytes from
+the top of <code>.data</code> to the label you want.  If all you have is <code>.word</code>'s, <code>.half</code>'s,
+<code>.float</code>'s, <code>.double</code>'s, or <code>.space</code>'s (with a round number), that&#8217;s fairly easy,
+but the second you have strings between the start and the label you want, it&#8217;s a bit
 more painful.  This is why I recommend putting any string declarations at the
 bottom so at least any other globals will have nice even offsets.  Also, if
 you have a bunch of globals, it doesn&#8217;t hurt to count once and put the offsets
@@ -6342,7 +6342,7 @@ arg_loop_test:
 </div>
 </div>
 <div class="paragraph">
-<p>Note that we had to save argv beacuse <code>a1</code> is now used in our ecalls.  In addition
+<p>Note that we had to save argv because <code>a1</code> is now used in our ecalls.  In addition
 the behavior is different than RARS:</p>
 </div>
 <div class="listingblock">
@@ -6463,7 +6463,7 @@ the examples to run in Venus.  Hopefully Berkeley will decide to switch to RARS 
 <p><a href="https://inst.eecs.berkeley.edu/~cs61c/fa17/img/riscvcard.pdf">Greensheet</a></p>
 </li>
 <li>
-<p><a href="https://github.com/jameslzhu/riscv-card/raw/master/riscv-card.pdf">Alternative info sheet</a></p>
+<p><a href="https://github.com/jameslzhu/riscv-card/releases/download/latest/riscv-card.pdf">Alternative info sheet</a></p>
 </li>
 <li>
 <p><a href="https://github.com/TheThirdOne/rars/wiki/Environment-Calls">RARS ecall list</a></p>
@@ -6706,7 +6706,7 @@ the examples to run in Venus.  Hopefully Berkeley will decide to switch to RARS 
 <a href="#_footnoteref_10">10</a>. Obviously the zero register is not really a variable.  I never understood how people could say "const variable" with a straight face, it&#8217;s literally an oxymoron.
 </div>
 <div class="footnote" id="_footnotedef_11">
-<a href="#_footnoteref_11">11</a>. RARS does support 64 bit I think TODO
+<a href="#_footnoteref_11">11</a>. RARS does support 64 bit (<a href="https://github.com/TheThirdOne/rars/wiki/Differences-between-32-bit-and-64-bit-modes" class="bare">https://github.com/TheThirdOne/rars/wiki/Differences-between-32-bit-and-64-bit-modes</a>) but I wouldn&#8217;t bother with it.
 </div>
 <div class="footnote" id="_footnotedef_12">
 <a href="#_footnoteref_12">12</a>. When I find the post I read years ago about how using tabs saves CO2 I&#8217;ll put it here, but I&#8217;m joking.  I use tabs because it makes sense and there are accessibility reasons too: <a href="https://www.reddit.com/r/javascript/comments/c8drjo/nobody_talks_about_the_real_reason_to_use_tabs/" class="bare">https://www.reddit.com/r/javascript/comments/c8drjo/nobody_talks_about_the_real_reason_to_use_tabs/</a>
@@ -6729,8 +6729,8 @@ the examples to run in Venus.  Hopefully Berkeley will decide to switch to RARS 
 </div>
 <div id="footer">
 <div id="footer-text">
-Version 1.0.14<br>
-Last updated 2026-12-13 15:10:16 -0700
+Version 1.0.15<br>
+Last updated 2026-12-17 23:26:24 -0700
 </div>
 </div>
 </body>

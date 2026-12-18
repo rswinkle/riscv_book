@@ -63,8 +63,8 @@ It helps you keep track of where things are (esp. combined with the comments).
 This can fall apart when you discover you forgot something or need to
 modify the code later and it's often not worth changing all the registers
 you're already using so you can maintain that nice sequence.  When that happens
-I'll sometimes just pick the other end of sequence (ie `t6`, `a7`, or `s11`) since
-if it's out of order I might as well make it obvious.
+I'll sometimes just pick the other end of the sequence (ie `t6`, `a7`, or `s11`)
+since if it's out of order I might as well make it obvious.
 
 . *Minimize your jumps, labels, and especially your level of nested loops.*
 +
@@ -137,7 +137,7 @@ The syntax looks like this:
 .end_macro
 ----
 
-Note that the parenthesis are optional on both the definitions and the calls, as are
+Note that the parentheses are optional on both the definitions and the calls, as are
 the commas between parameters. However it is much more readable to always use them
 both to match traditional function definition and call syntax, and to differentiate
 between a macro call with no parameters, and a simple constant like we just covered
@@ -178,8 +178,8 @@ Here's a pretty short/simple example in C:
 	}
 ----
 
-You could translate this to its eqivalent `if-else` chain and handle it like we
-cover in the chapter on branching.  However, imagine if this switch statment had
+You could translate this to its equivalent `if-else` chain and handle it like we
+cover in the chapter on branching.  However, imagine if this switch statement had
 a dozen cases, two dozen etc.  The RISC-V code for that quickly becomes long and ugly.
 
 So what if we implemented it in RISC-V the same way it is semantically in C?
@@ -194,7 +194,7 @@ Compilers handle it by creating what's called a jump table, basically an array
 of label addresses, and using the variable to calculate an index in the table
 to use to jump to.
 
-The C eqivalent of that would look like this:
+The C equivalent of that would look like this:
 
 [source,c,linenums]
 ----
@@ -218,7 +218,7 @@ The same program/code in RISC-V would look like this:
 include::code/switch.s[]
 ----
 
-You can see we can use the pseudoinstruction `jr` (jump register) to do the eqivalent
+You can see we can use the pseudoinstruction `jr` (jump register) to do the equivalent
 of the computed goto statement in C.
 
 This example probably wasn't worth making switch style, because the overhead
@@ -302,7 +302,7 @@ Program terminated by calling exit
 
 You can see that you have to pass "pa" (for "program arguments") to indicate that
 the following strings are arguments.  In the GUI, there is an option in
-"Settings" called "Program arguments provided to progam" which if selected will
+"Settings" called "Program arguments provided to program" which if selected will
 add a text box above the Text Segment for you to enter in the arguments to be
 passed.
 
@@ -352,19 +352,19 @@ halves, 20 + 12.  The lower 12 can be placed with `addi` or `ori` after the `lui
 
 NOTE: RARS actually uses `auipc` not `lui` probably because that's what the RISC-V
 spec says (also see top left on page 2 of the greensheet). They both can accomplish
-the same thing but the former is needed for PC-relative addressing which whereas
-lui is 0/absolute addressing. Since RARS works with absolute addressing
+the same thing but the `auipc` is needed for PC-relative addressing whereas
+`lui` is 0/absolute addressing. Since RARS works with absolute addressing
 the easier-to-use `lui` is fine.
 
 That begs the question, what actually goes in the upper half?  Well, since
 we're dealing with addresses in the `.data` section, the upper portion should
-match the upper part of address of the `.data` section.  In RARS the
+match the upper part of the address of the `.data` section.  In RARS the
 `.data` section starts at `0x10010000`.
 
-But what about the lower part of the address?  This involves counting the bytes
-from the top of `.data` to the label you want.  If all you have is words, halfs,
-floats, doubles, or space (with a round number), that's fairly easy, but the
-second you have strings between the start and the label you want, it's a bit
+But what about the lower part of the address?  This involves counting the bytes from
+the top of `.data` to the label you want.  If all you have is ``.word``'s, ``.half``'s,
+``.float``'s, ``.double``'s, or ``.space``'s (with a round number), that's fairly easy,
+but the second you have strings between the start and the label you want, it's a bit
 more painful.  This is why I recommend putting any string declarations at the
 bottom so at least any other globals will have nice even offsets.  Also, if
 you have a bunch of globals, it doesn't hurt to count once and put the offsets

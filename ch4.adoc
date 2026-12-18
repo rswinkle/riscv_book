@@ -39,7 +39,7 @@ where we would think of the `if-else` statements in "jump-form" or "branch-form"
 we can do the same here, converting `for` to `while` in our head as an intermediary
 step before going to assembly.
 
-Speaking of "jump-form", lets apply it to the loop above:
+Speaking of "jump-form", let's apply it to the loop above:
 
 [source,c,linenums]
 ----
@@ -213,7 +213,7 @@ is this:
 
 In other words, we set `p` to point at the first element and then increment it every
 step to keep it pointing at `numbers[i]`.  Again, all mathematical operations on pointers
-in C deal in increments of the byte syze of the type, so `p++` is really adding `1*sizeof(int)`.
+in C deal in increments of the byte size of the type, so `p++` is really adding `1*sizeof(int)`.
 
 
 [source,riscv,linenums]
@@ -231,7 +231,7 @@ sum_loop:
 	blt    t1, t3, sum_loop   # while (i < 10)
 ----
 	
-Now, that may not look much better, we only saved 1 instuction, and if we were
+Now, that may not look much better, we only saved 1 instruction, and if we were
 looping through a string (aka an array of characters, `sizeof(char) == 1`) we wouldn't
 have saved any.  However, imagine if we weren't using `slli` to do the multiply but
 `mul`.  That would take 2 instructions, even if one could be above the loop.
@@ -340,7 +340,7 @@ loop:
 	blt    t1, t2, loop   # while (i < rows*cols)
 ----
 
-You might ask if it's it worth it to convert it to a single loop when you still
+You might ask if it's worth it to convert it to a single loop when you still
 need the original `i` and `j` as if you were doing nested loops.  Generally, it is
 much nicer to avoid nested loops in assembly if you can.  There are many cases
 when you get the best of both worlds though.  If you're doing a clear for example,

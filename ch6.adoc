@@ -29,7 +29,7 @@ can also see them in the table below:
 
 | f18-f27  | fs2-fs11 | Saved registers         | Yes
 
-| f28-f31  | ft8-ft11 | Temporaries             | Yes
+| f28-f31  | ft8-ft11 | Temporaries             | No
 
 |===
 
@@ -43,7 +43,7 @@ but here are the most important/useful ones:
 
 | Load | flw,fld | flw rd, n(rs1)  | F[rd] = M[R[rs1]+n]
 
-| Store | fsw,fsd | fsw rd, n(rs1)  | M[R[rs1]+n] = F[rd]
+| Store | fsw,fsd | fsw rd, n(rs1)  | M[R[rs1]+n] = F[rs2]
 
 | Move from Integer | fmv.[sd].x | fmv.s.x rd, rs1 | F[rd] = R[rs1]
 
@@ -79,7 +79,7 @@ but here are the most important/useful ones:
 
 |===
 
-Anywhere you see a [sd], use s or d for single or double precisision.
+Anywhere you see a [sd], use s or d for single or double precision.
 
 You only get equal, less than, and less than equal, but it's easy enough to
 flip the operands or test for the opposite result to cover the others.
@@ -168,7 +168,7 @@ blah:
 
 === Functions
 
-Finally, lets do a simple example of writing a function that takes a float and
+Finally, let's do a simple example of writing a function that takes a float and
 returns a float.  I'm not going to bother doing one for doubles because it'd
 be effectively the same, or doing one that requires the stack, because the only
 differences from normal are a new set of registers and knowing which ones to save

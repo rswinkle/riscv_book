@@ -102,7 +102,7 @@ read string ecall (8).
 include::code/ecall_example.s[]
 ----
 
-There a few things to note from the example.
+There are a few things to note from the example.
 
 We don't declare global variables for age or height.  We could, but there's no reason
 to since we need them in registers to perform the addition anyway.  Instead, we

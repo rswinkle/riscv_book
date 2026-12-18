@@ -13,7 +13,7 @@ book, it is definitely preferable to have at least some experience in a higher
 level imperative programming language. I say imperative, because programming
 in assembly is the antithesis of functional programming; everything is about
 state, with each line changing the state of the CPU and sometimes memory. Given
-that, experience in functional languages like Lisp, Scheme etc. are less helpful
+that, experience in functional languages like Lisp, Scheme etc. is less helpful
 than experience in C/C{plus}{plus}, Java, Python, Javascript etc.
 
 Of all of the latter, C is the best, with C{plus}{plus} being a close second because at least
@@ -55,8 +55,7 @@ extent in your career so it also makes sense to get used to it asap.
 
 That being said, Windows does now have WSL so you can get the full Ubuntu or Debian
 or Fedora etc. terminal based system on Windows without having to setup a real
-virtual machine (or dealing with the slowdown that would cause). I've even heard
-that they'll get support for Linux GUI programs soon.
+virtual machine (or dealing with the slowdown that would cause).
 
 MacOS on the other hand, is technically a Unix based system and you can use their
 terminal and install virtually any program from there using Macports or Homebrew
@@ -90,8 +89,8 @@ Get the jar https://inst.eecs.berkeley.edu/~cs61c/fa22/tools/venus-latest.jar[he
 There are a few references that you should bookmark (or download) before you get started.
 The first is the
 https://raw.githubusercontent.com/rswinkle/riscv_book/master/references/riscv_greensheet.pdf[RISC-V Greensheet].
-It's possible you already have a physical copy of this as it's actually the tearout from the Patterson
-and Hennessey textbook https://amzn.to/3i6Rj9p[_Computer Organization and Design RISC-V Edition_]
+It's possible you already have a physical copy of this as it's actually the tear-out from the Patterson
+and Hennessy textbook https://amzn.to/3i6Rj9p[_Computer Organization and Design RISC-V Edition_]
 that is commonly used in college courses.  Berkeley provides a similar
 https://raw.githubusercontent.com/rswinkle/riscv_book/master/references/reference-card.pdf[reference sheet]
 with the same information.

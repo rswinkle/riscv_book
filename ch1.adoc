@@ -147,8 +147,28 @@ d:        .word 42 : 5
 e:        .byte 'a', 'b', 'c'
 ----
 
-For more examples of array declarations, see
-https://raw.githubusercontent.com/rswinkle/riscv_book/master/code/array_decls.s[array_decls.s].
-You don't have to understand the rest of the code, just that it prints out each of the arrays.
+Here is a full program demonstrating the different ways to declare arrays. You
+don't have to understand the rest of the code, just that it prints out each of
+the arrays.
+
+[source,riscv,linenums]
+----
+include::code/array_decls.s[]
+----
+
+When you run it you should see something like this:
+
+[source,console]
+----
+RARS 1.6  Copyright 2003-2019 Pete Sanderson and Kenneth Vollmar
+
+0 0 0 0 0 0 0 0 0 0 
+0 1 2 3 4 5 6 7 8 9 
+0 0 0 0 0 0 0 0 0 0 
+42 42 42 42 42 42 42 42 42 42 
+@ @ @ @ @ @ @ @ @ @ 
+1.618 1.618 1.618 1.618 1.618 1.618 1.618 1.618 1.618 1.618 
+3.14159 3.14159 3.14159 3.14159 3.14159 3.14159 3.14159 3.14159 3.14159 3.14159 
+----
 
 
